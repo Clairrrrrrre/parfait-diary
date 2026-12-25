@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#38201c"><title>芭菲旅帖 · Parfait Diary</title>
-<meta name="description" content="小樽雪窗、京都青枫、东京夜雨。在三家喫茶店做一杯自己的芭菲，寄给想念的人。">
+<meta name="description" content="八站窗景，八件器皿。亲手叠一杯芭菲，在林间画一笔奶泡，或陪小水豚在树荫下泡个凉水澡。">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <style>:root{
@@ -22,7 +22,7 @@ i{font-style:normal;display:inline-flex;align-items:center;justify-content:cente
 #cafe{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
 #scene{position:relative;flex:1;min-height:0;container-type:size}
 #view,#snow,#stage,.lamplight{position:absolute;display:block;inset:0;width:100%;height:100%;pointer-events:none}
-#view{background:linear-gradient(0deg,#3e130f85,transparent 23%,transparent 86%,#23102738),url(window.webp) center center/100% 100% no-repeat}
+#view{background:linear-gradient(0deg,#3e130f85,transparent 23%,transparent 86%,#23102738),var(--img-window) center center/100% 100% no-repeat}
 .lamplight{left:11%;top:30%;width:20%;height:30%;background:radial-gradient(ellipse at center,#ffd27159,transparent 66%);mix-blend-mode:screen;animation:glow 4s infinite ease-in-out}
 @keyframes glow{0%,100%,43%{opacity:.5}25%,65%{opacity:1}}
 #stage{pointer-events:auto;touch-action:none;cursor:default}
@@ -70,7 +70,7 @@ h1{font-size:inherit;margin:0;font-weight:900;letter-spacing:.15em;padding-left:
 #toast{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);pointer-events:none;font:14px/1.4 var(--sans);padding:9px 18px;background:#45251aef;color:var(--ivory);border:1px solid #daa072;border-radius:25px;text-align:center;max-width:96%;width:max-content;opacity:0;transition:opacity .18s;box-shadow:0 2px 4px #451b1238}
 #toast.show{opacity:1}#cafe[data-mode=home] #toast{bottom:22%}
 @container (aspect-ratio < 1.03){
- #view{background-image:linear-gradient(0deg,#47190891,transparent 22%,transparent 90%,#1b121753),url(window-tall.webp)}
+ #view{background-image:linear-gradient(0deg,#47190891,transparent 22%,transparent 90%,#1b121753),var(--img-window-tall)}
  .lamplight{left:0%;width:21%;top:46%;height:21%}
  #mast{top:calc(17.8% + var(--head)*.52)}
  .title{font-size:min(7.3cqh,11.3vw)}
@@ -105,7 +105,7 @@ h1{font-size:inherit;margin:0;font-weight:900;letter-spacing:.15em;padding-left:
 .separator{width:1px;height:19px;background:#bd80575e;margin:0 3px}
 #receptacle{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#ffefd7ed;pointer-events:none;color:var(--red);font-weight:700;gap:10px}
 @media (min-width:840px), (min-width:680px) and (max-height:600px){
- #dock{background:#76351e url(window.webp) 50% 96%/100% 1350%;box-shadow:none;padding:0 12px 12px}
+ #dock{background:#76351e var(--img-window) 50% 96%/100% 1350%;box-shadow:none;padding:0 12px 12px}
  #dock .paper{position:relative;max-width:1100px;margin:-10px auto 0;padding:0 16px calc(10px + var(--safe));border:5px double #a9643b;border-radius:19px;box-shadow:0 0 0 3px #612c19,0 5px 12px #38140688}
  #dock .paper:before{display:none}
  #ingredients{grid-template-columns:repeat(12,minmax(0,1fr));max-width:none;gap:6px}
@@ -169,14 +169,14 @@ dialog::backdrop{background:#20161977;backdrop-filter:blur(3px);-webkit-backdrop
  #place button[aria-pressed=true]{height:38px;min-height:38px}#place button svg{width:18px}
 }
 @media(max-width:360px){#place button{min-width:45px;padding:0 6px}}
-#cafe[data-town=kyoto] #view{background-image:linear-gradient(0deg,#21150855,transparent 28%,transparent 72%,#0c210d55),url(kyoto.webp)}
+#cafe[data-town=kyoto] #view{background-image:linear-gradient(0deg,#21150855,transparent 28%,transparent 72%,#0c210d55),var(--img-kyoto)}
 #cafe[data-town=kyoto] .lamplight{top:12%;left:6%;height:42%;width:36%}
-#cafe[data-town=tokyo] #view{background-image:linear-gradient(0deg,#240e2888,transparent 28%,transparent 75%,#1809213d),url(tokyo.webp)}
+#cafe[data-town=tokyo] #view{background-image:linear-gradient(0deg,#240e2888,transparent 28%,transparent 75%,#1809213d),var(--img-tokyo)}
 #cafe[data-town=tokyo] .lamplight{left:5%;top:25%;background:radial-gradient(#ffa67473,transparent 70%)}
 #cafe[data-town=kyoto] .ribbon{background:linear-gradient(#47764c,#194531);box-shadow:0 0 0 1px #fed38e,inset 0 0 0 3px #294a2e,inset 0 0 0 4px #efc888,0 4px 0 #38271b,0 7px 14px #44140769}
 #cafe[data-town=tokyo] .ribbon{background:linear-gradient(#92395e,#59234f);box-shadow:0 0 0 1px #fac472,inset 0 0 0 3px #762747,inset 0 0 0 4px #f9c788,0 4px 0 #390d24,0 7px 14px #44140769}
 @container (aspect-ratio < 1.03){
- #cafe:is([data-town=kyoto],[data-town=tokyo]) #view{background-image:linear-gradient(0deg,#200a2188,transparent 26%,transparent 82%,#21111935),url(portraits.webp);background-position:center,left center;background-size:100% 100%,200% 100%}
+ #cafe:is([data-town=kyoto],[data-town=tokyo]) #view{background-image:linear-gradient(0deg,#200a2188,transparent 26%,transparent 82%,#21111935),var(--img-portraits);background-position:center,left center;background-size:100% 100%,200% 100%}
  #cafe[data-town=tokyo] #view{background-position:center,right center}
  #cafe[data-town=tokyo] .lamplight{left:0;top:36%;height:23%}
 }
@@ -216,7 +216,61 @@ body.ready #opening{display:none}
 @media(max-width:655px){#place button[aria-pressed=true]{min-height:44px}}
 
 #sheet textarea[hidden]{display:none}#sheet #inviteText{height:78px}#sheet label[for="postText"]{display:block;margin:10px 0 4px;text-align:left;font-size:14px}
-</style></head>
+
+#cafe[data-town=aomori],#cafe[data-town=karuizawa]{--scenery:var(--img-orchard)}
+#cafe[data-town=yuzawa],#cafe[data-town=izu]{--scenery:var(--img-springs)}
+#cafe[data-town=atami]{--scenery:var(--img-blossom);--windowSize:100%}
+#cafe[data-town=izu],#cafe[data-town=karuizawa]{--side:right}
+#cafe:is([data-town=yuzawa],[data-town=izu],[data-town=aomori],[data-town=karuizawa],[data-town=atami]) #view{
+ background-image:linear-gradient(0deg,#220f17a6,transparent 26%,transparent 56%,#16081b69 86%,#12081446),var(--scenery);
+ background-position:center,var(--side,left) center;background-size:100% 100%,var(--windowSize,200%) 100%;background-repeat:no-repeat;
+}
+#cafe:is([data-town=yuzawa],[data-town=izu],[data-town=aomori],[data-town=karuizawa],[data-town=atami]) .ribbon{
+ background:linear-gradient(color-mix(in srgb,var(--townTone) 81%,#ffeb9a),var(--townTone));
+ box-shadow:0 0 0 1px #ffd591,inset 0 0 0 3px var(--townTone),inset 0 0 0 4px #f2c684,0 4px 0 #38210e,0 7px 14px #44140779;
+}
+#cafe[data-town=izu] .lamplight{top:4%;left:69%}
+#cafe[data-town=karuizawa] .lamplight{top:40%;left:3%}
+#place button{padding:0;min-width:44px;gap:4px;letter-spacing:.04em}
+#place #chooseTown{padding:0 9px;min-width:109px;min-height:40px;gap:7px;background:#f9dca92b;box-shadow:inset 0 0 0 1px #f6c67e59}
+#place b{font:12px var(--sans);color:#ffdc9e}
+#place #chooseTown svg{width:17px}
+#place button:active:not(#chooseTown){background:#fee2ae45}
+#shop:active{transform:translateX(-50%) scale(.97)}
+#sheet #itinerary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stop{position:relative;display:flex;flex-direction:column;gap:2px;border-radius:12px;padding:3px 0 9px;border:1px solid #af713f56;background:linear-gradient(#edd4ab6b,#fff6df78);color:#63351d}
+.stop[aria-pressed=true]{border:1px solid #982e27;box-shadow:inset 0 0 0 2px #fcf0db,inset 0 0 0 3px #ac4b39;color:#8d2f27}
+.stop canvas{display:block;width:100%;height:auto;max-height:clamp(54px,10dvh,93px);object-fit:contain}
+.stop strong{font-size:16px;letter-spacing:.08em}
+.stop small{font:12px var(--sans);color:#81492d}
+.stop i{position:absolute;top:7px;right:7px;border:1px solid #a53f35;border-radius:50%;width:21px;height:21px;color:#a53f35;transform:rotate(12deg);font:13px var(--serif)}
+#bigPic{display:block;max-width:100%;max-height:min(47dvh,494px);margin:14px auto 7px;box-shadow:0 3px 9px #461d1944;touch-action:auto;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+#styles [aria-pressed=true]{background:#763121;color:#fff5db;border-color:#763121}
+#sheet:has(#bigPic) .row>*{padding:0 7px;font-size:14px;letter-spacing:0}
+#sheet #imagePost{color:#783b2b}
+@media(max-width:411px){
+ #place #chooseTown{padding:0 6px;min-width:90px;gap:5px}
+ #shop{max-width:49vw;letter-spacing:.08em}
+}
+@media(max-width:363px){
+ #place #chooseTown svg{display:none}
+ #place #chooseTown{padding:0 4px;min-width:81px;font-size:13px}
+ #sheet:has(#bigPic) .row>*{padding:0 4px;font-size:13px}
+ #sheet .line small{font-size:12px}
+}
+@media(max-height:680px){.stop{padding:1px 0 6px;gap:1px}.stop canvas{max-height:54px}}
+@container (aspect-ratio > 1.025){
+ #cafe:is([data-town=yuzawa],[data-town=izu],[data-town=aomori],[data-town=karuizawa]) #view{background-size:100% 100%,200% 125%;background-position:center,var(--side,left) 54%}
+}
+
+:root{--img-window:url("window.webp")}
+:root{--img-window-tall:url("window-tall.webp")}
+:root{--img-kyoto:url("kyoto.webp")}
+:root{--img-tokyo:url("tokyo.webp")}
+:root{--img-portraits:url("portraits.webp")}
+:root{--img-orchard:url("orchard.webp")}
+:root{--img-springs:url("springs.webp")}
+:root{--img-blossom:url("blossom.webp")}</style></head>
 <body>
 <div id="opening">芭菲旅帖<small>正在布置窗边的座位…</small></div>
 <main id="cafe" data-mode="home">
@@ -226,7 +280,7 @@ body.ready #opening{display:none}
     <header>
       <nav id="place" aria-label="切换城市"></nav>
       <button id="back" class="round" aria-label="回到窗边" data-ico="back"></button>
-      <button id="shop" aria-label="换一家店"></button>
+      <button id="shop" aria-label="换一站"></button>
       <div class="topActions">
         <button id="sound" class="round" aria-label="静音" data-ico="sound"></button>
         <button id="book" class="round" aria-label="旅帖与设置" data-ico="book"></button>
@@ -237,14 +291,14 @@ body.ready #opening{display:none}
       <div class="english"><b></b>Parfait Diary<b></b></div>
     </div>
     <div id="welcome">
-      <button id="remix" aria-label="在示范杯上改作"><i></i><span>雪灯草莓圣代</span><i></i></button>
+      <button id="remix" aria-label="从示范作品开始改作"><i></i><span>雪灯草莓圣代</span><i></i></button>
       <button id="make" class="ribbon"><i data-ico="whisk"></i><span>自己做</span></button>
     </div>
     <button id="request" hidden><i data-ico="letter"></i>客人的信</button>
     <div id="depth" hidden><span></span><button id="zone"></button></div>
     <div id="toast" role="status" aria-live="polite"></div>
   </div>
-  <section id="dock" aria-label="食材与工具">
+  <section id="dock" aria-label="托盘与工具">
     <div class="paper">
       <div id="instruction"><button id="hint" aria-label="玩法提示"></button>
       <div id="tools" hidden></div></div>
@@ -254,17 +308,17 @@ body.ready #opening{display:none}
         <button id="redo" data-ico="redo" aria-label="重做"></button>
         <span class="separator"></span>
         <button id="layers" aria-label="查看图层"><i data-ico="layers"></i><span>层次</span></button>
-        <button id="clear" aria-label="清空杯子"><i data-ico="clear"></i><span>清空</span></button>
+        <button id="clear" aria-label="清空作品"><i data-ico="clear"></i><span>清空</span></button>
         <button id="finish" class="red"><i data-ico="check"></i>做好了</button>
       </div>
-      <div id="receptacle" hidden><i data-ico="tray"></i>松手收回食材</div>
+      <div id="receptacle" hidden><i data-ico="tray"></i>松手放回托盘</div>
     </div>
   </section>
 </main>
 <dialog id="dialog" aria-label="旅帖"><div id="sheet" class="paper"></div></dialog>
 <canvas id="ghost" aria-hidden="true" hidden></canvas>
 <script>'use strict';
-const IMAGES={"blueberry":"blueberry.png","cherry":"cherry.png","coupe":"coupe.png","mint":"mint.png","spoon":"spoon.png","strawberry":"strawberry.png","swirl":"swirl.png","tuile":"tuile.png","vanilla":"vanilla.png","pantry":"pantry.webp","travel":"new-parts.webp"};
+const IMAGES={"blueberry":"blueberry.png","cherry":"cherry.png","coupe":"coupe.png","mint":"mint.png","spoon":"spoon.png","strawberry":"strawberry.png","swirl":"swirl.png","tuile":"tuile.png","vanilla":"vanilla.png","pantry":"pantry.webp","travel":"new-parts.webp","patisserie":"patisserie.webp","onsen":"onsen.webp"};
 // All cues are short, generated foley. No samples, autoplay, or soundtrack.
 const FX=(()=>{
  let ac,output,noise,flow,muted=false,haptics=false;
@@ -315,6 +369,8 @@ const FX=(()=>{
   if(muted||!ac||!output)return;
   let v=power*(soft?.7:1),k=(.95+Math.random()*.1)*(soft?.81:1);
   switch(id){
+   case 'plop':air(880,.1*v,.31);tap(243*k,716,.125*v,.114);tap(466*k,983,.06*v,.096,.082);air(1530,.083*v,.19,.09);break;
+   case 'fizz':air(3550,.1*v,.52);for(let i=0;i<6;i++)tap((1060+420*Math.random())*k,2270,.036*v,.057,i*.046);break;
    case 'spoon':case 'glass':case 'finish':{
     let h=(id==='glass'?1174:id==='finish'?1570:1793)*k;
     air(3300,.054*v,.04);
@@ -322,11 +378,11 @@ const FX=(()=>{
     if(id==='finish')tap(h*.71,h*.71,.05,1,.095);break;
    }
    case 'blackberry':case 'blueberry':tap(496*k,140,.16*v,.104);tap(360*k,160,.09*v,.085,.065);air(1150,.055*v,.15,.086);break;
-   case 'brownie':case 'crescent':case 'tuile':case 'cake':
+   case 'bean':case 'madeleine':case 'pie':case 'brownie':case 'crescent':case 'tuile':case 'cake':
     air(2300,.12*v,.085);air(4900,.07*v,.07,.04);tap(312*k,128,.062*v,.088);break;
-   case 'tea':case 'jelly':air(605,.105*v,.1);tap(240*k,510,.112*v,.084);tap(466*k,112,.134*v,.2,.037);break;
+   case 'cider':case 'pinkIce':case 'tea':case 'jelly':air(605,.105*v,.1);tap(240*k,510,.112*v,.084);tap(466*k,112,.134*v,.2,.037);break;
    case 'cherry':tap(690*k,225,.138*v,.144);tap(1170*k,400,.055*v,.079,.009);air(800,.077*v,.09);break;
-   case 'swirl':case 'sorbet':case 'matcha':case 'vanilla':case 'cream':
+   case 'milk':case 'heart':case 'sakuraIce':case 'swirl':case 'sorbet':case 'matcha':case 'vanilla':case 'cream':
     air(510,.19*v,.27);tap(215*k,74,.15*v,.21);tap(396*k,186,.048*v,.13,.03);break;
    case 'maple':case 'violet':case 'mint':case 'page':air(1630,.085*v,.23);air(3460,.044*v,.15,.067);break;
    case 'pick':tap(290*k,490,.07,.077);air(1180,.04,.068);break;
@@ -362,8 +418,9 @@ async function loadArt(){
   tea:[44,406,277,274],azuki:[365,415,353,260],mochi:[771,426,260,251],maple:[1089,381,344,324],
   crescent:[67,738,249,333],violet:[392,755,305,299],blackberry:[756,758,292,294],brownie:[1112,756,304,296]};
  for(const [key,b] of Object.entries(travel))pix[key]=patch(pix.travel,...b);
+ stageParts();
  for(const [key,img] of Object.entries(pix)){
-  if(key==='pantry'||key==='travel')continue;
+  if(['pantry','travel','patisserie','onsen'].includes(key))continue;
   const c=patch(img,0,0,img.width,img.height);
   assets[key]=c;
   if(key==='coupe')continue;
@@ -508,7 +565,7 @@ function creamShape(p){
  const out={img:c,w,h};artCache.set(p.path,out);return out;
 }
 function geometry(p){
- if(p.path)return creamShape(p);
+ if(p.path)return p.key==='milk'?milkShape(p):creamShape(p);
  const img=harvest[p.key]?.[p.ripe]||assets[p.key],w=palette[p.key][1];
  return {img,w,h:w*img.height/img.width};
 }
@@ -535,7 +592,7 @@ function drawPiece(g,p,anim,active,focus,lift){
    if(p.key==='blueberry')r+=fall.x*(1-phase)*2;
    sy=1+.055*phase;
   }
-  const gel=p.key==='jelly'||p.key==='tea',crisp=['tuile','spoon','cake'].includes(p.key);
+  const gel=['jelly','tea','cider','pinkIce'].includes(p.key),crisp=['tuile','spoon','cake'].includes(p.key);
   const b=gel?13:18,f=gel?36:43;
   let recoil=Math.exp(-b*t*.69)*Math.sin(f*t);
   const drop=duration?0:clamp(1-t/.082,0,1);
@@ -567,7 +624,11 @@ function drawPiece(g,p,anim,active,focus,lift){
 }
 function render(g,list,options={}){
  const {focus,held,motion,preview,live}=options;
- const town=options.town||city;drawTray(g,town,options.print);
+ const town=options.town||city;
+ const tick=live&&!options.still&&!options.print&&!reduced.matches?performance.now():0;
+ drawTray(g,town,options.print);
+ if(liquid(town))waterSurface(g,town,tick);
+ if(town==='atami')sparkling(g,tick);
  for(let pass=0;pass<2;pass++){
   if(pass===1){
    const t=motion&&Array.from(motion.values()).find(m=>m.shine);
@@ -579,13 +640,19 @@ function render(g,list,options={}){
    if(p.id===held){
     // Keep existing food at its real depth during both drag and pinch.
     if(preview?.[0])drawPiece(g,preview[0],null,true,false,false);
-   }else drawPiece(g,p,motion?.get(p.id),live,false,false);
+   }else{
+    let q=tick&&!pass&&isBath(town)&&p.id!==focus?floatPose(p,tick):p;
+    if(p.key==='milk'&&!pass){g.save();g.clip(poolMask[town])}
+    drawPiece(g,q,motion?.get(p.id),live,false,false);
+    if(p.key==='milk'&&!pass)g.restore();
+   }
   }
   if(held==null&&preview)for(const q of preview){
    if(Number(q.zone==='over')===pass)drawPiece(g,q,null,true,false,!q.path);
   }
   g.restore();
  }
+ if(town==='karuizawa'||town==='yuzawa')steam(g,town,tick);
  // The selection remains visible even if the chosen fruit is completely behind another layer.
  if(focus&&(!preview||held===focus)){
   const p=held===focus?preview?.[0]:list.find(q=>q.id===focus);
@@ -611,7 +678,8 @@ const shops={
   order:'抹茶冰',want:'matcha',wish:'刚从宇治坐车过来，<br>沿途的茶园绿得像刚下过雨。',ask:'给我一球抹茶冰，苦一点也好。'},
  tokyo:{title:'东京',name:'新宿紫夜',time:'23:40',art:'moon',dish:tokyoCup,
   menu:'sorbet blackberry violet crescent brownie blueberry vanilla cherry cream jelly swirl spoon',
-  order:'巧克力月牙',want:'crescent',wish:'散场的时候，雨把月亮藏起来了。<br>我的末班车还要等一会儿。',ask:'能在杯里放一弯巧克力月牙吗？'}
+  order:'巧克力月牙',want:'crescent',wish:'散场的时候，雨把月亮藏起来了。<br>我的末班车还要等一会儿。',ask:'能在杯里放一弯巧克力月牙吗？'},
+ ...moreTowns()
 };
 const townNames=Object.keys(shops);
 let city='otaru',stashes={},lastShop='otaru';
@@ -650,19 +718,25 @@ const vessels={
   wall:new Path2D('M-159 5C-159 52 159 52 159 5L34 132Q0 162 -34 132Z'),
   edge:new Path2D('M-158 5C-158 52 158 52 158 5'),sprite:'martini'}
 };
-function maskFor(t){return vessels[t]?.cut||profile}
+function maskFor(t){if(liquid(t))return openMask;return vessels[t]?.cut||profile}
 function boundAt(t,y){
+ if(t==='aomori')return y<20?154:Math.max(35,124-Math.pow(Math.max(y-80,0)/119,2)*72);
+ if(t==='atami')return y<0?131:Math.max(48,89-.088*y);
+ if(liquid(t))return 174;
  if(t==='kyoto')return y< -10?142:Math.max(26,98-(y+7)*.318);
  if(t==='tokyo')return y<5?155:Math.max(15,154-(y-5)*.97);
  return y<=58?155:y<130?146-(y-58)*.56:106-(y-130)*1.17;
 }
-function lowest(t){return t==='kyoto'?207:t==='tokyo'?124:179}
+function lowest(t){return liquid(t)?278:t==='aomori'?186:t==='atami'?257: t==='kyoto'?207:t==='tokyo'?124:179}
 function floorAt(x,half){
+ if(city==='aomori')return 199-116*Math.pow(Math.abs(x)/125,3.9)-half;
+ if(city==='atami')return 264-15*Math.pow(Math.abs(x)/91,4)-half;
  if(city==='kyoto')return 219-Math.max(0,Math.abs(x)-30)*3.05-half;
  if(city==='tokyo')return 132-Math.max(0,Math.abs(x)-17)*.96-half;
  return 191-Math.pow(Math.abs(x)/137,2.55)*109-half;
 }
 function drawTray(g,t,print){
+ if(shops[t].kind)return seasonTray(g,t,print);
  if(t==='otaru')return drawBase(g,print);
  let v=vessels[t];
  g.save();
@@ -684,6 +758,7 @@ function drawTray(g,t,print){
  g.restore();
 }
 function glaze(g,t,shine){
+ if(shops[t].kind)return seasonGlass(g,t,shine);
  if(t==='otaru')return drawGlass(g,shine);
  const v=vessels[t],a=assets[v.sprite],k=t==='kyoto';
  g.save();g.clip(v.wall);
@@ -706,6 +781,7 @@ function glaze(g,t,shine){
  g.restore();
 }
 function weather(t,g,w,h,vertical){
+ if(shops[city].kind)return breeze(t,g,w,h);
  g.save();g.beginPath();g.rect(.073*w,.09*h,.854*w,.536*h);g.clip();
  if(city==='kyoto'){
   let gust=Math.sin(t*.00045);
@@ -742,15 +818,7 @@ function setCity(t){
  example=shop.dish();
  $('#shop').innerHTML='<span>'+shop.title+'  ·  '+shop.time+'</span>'+shop.name;
  $('#remix span').textContent=shop.name;
- const nav=$('#place');nav.replaceChildren();
- for(const id of townNames){
-  const s=shops[id],el=document.createElement('button');
-  el.dataset.travel=id;
-  el.setAttribute('aria-pressed',String(t===id));
-  el.innerHTML=ico(s.art)+'<span>'+s.title+(t===id?'<small>'+s.time+'</small>':'')+'</span>';
-  el.onclick=()=>{if(id!==city)travel(id)};
-  nav.append(el);
- }
+ configureStops(t);waves.length=0;windowView(t);
  createTray();
 }
 function travel(t){
@@ -761,15 +829,384 @@ function travel(t){
  if(!reduced.matches)document.getElementById("view").animate?.([{opacity:.45},{opacity:1}],{duration:420});
  FX.play(t==='kyoto'?'glass':t==='tokyo'?'page':'spoon',.65);
 }
+
+// Static scene descriptions. The original three towns keep their IDs for old postcards.
+function moreTowns(){
+ return {
+  aomori:{title:'青森',name:'弘前苹果派芭菲',time:'15:10',art:'apple',dish:appleCup,kind:'glass',tone:'#8b3022',
+   menu:'apple slice pie cider spice vanilla swirl cream cake mint tuile spoon',
+   order:'苹果派',want:'pie',wish:'去弘前的路上，我给每家苹果派铺子都画了星。<br>走到这里，手帐就剩最后一页了。',ask:'请给我留一角热乎乎的苹果派。',reply:'“派皮上这格阳光，好像也能撕下来夹进手帐里。”',
+   guide:'先把苹果冻和蛋糕放进杯底。点几次苹果片，从两侧扇形铺开，再把一角派斜靠在冰淇淋上。'},
+  karuizawa:{title:'轻井泽',name:'林间书房咖啡',time:'09:15',art:'coffee',dish:forestCup,kind:'coffee',tone:'#205844',
+   menu:'milk heart bean madeleine cake blueberry blackberry mint vanilla violet spice spoon',
+   order:'玛德琳',want:'madeleine',wish:'我在轻井泽的林子里读堀辰雄。<br>风一吹，书页就自己往后翻了。',ask:'能在杯边给我放一块玛德琳吗？',reply:'“咖啡还热着。今天就读到风替我翻开的那一页吧。”',
+   guide:'点「拉花」，在咖啡面上缓缓画线。点一下会留下一滴奶泡。玛德琳和银匙会落到杯碟上，其他装饰可以在咖啡和杯碟之间换位置。'},
+  yuzawa:{title:'越后汤泽',name:'雪国柚子汤',time:'17:20',art:'bath',dish:winterTub,kind:'bath',tone:'#275271',
+   menu:'yuzu half camellia towel maple duck lily pad sakura capy pup lemon',
+   order:'柚子',want:'yuzu',wish:'合上川端康成的《雪国》，列车刚好驶出隧道。<br>窗子白了，旅馆里的灯一盏盏亮起来。',ask:'今晚的汤里能浮一枚柚子吗？',reply:'“外面下着大雪，水面浮着一轮小小的太阳。”',
+   guide:'把柚子和山茶放进桧木桶。划过空白水面，附近的小物会跟着水波散开。选中手巾，移到桶边，也可以给水豚搭在头上。'},
+  atami:{title:'热海',name:'糸川初樱苏打',time:'10:40',art:'sakura',dish:seaGlass,kind:'glass',tone:'#aa3855',
+   menu:'sakura pinkIce lemon sakuraIce cherry mint vanilla swirl cream blueberry mochi spoon',
+   order:'樱花',want:'sakura',wish:'沿着糸川往海边走，围巾还没摘，樱花就开了。<br>有一朵落在了我的袖口。',ask:'也给苏打水留一朵，可以吗？',reply:'“听，花瓣和气泡在比赛，看谁先到海边。”',
+   guide:'杯里有一层樱色苏打。放入樱花冰和柠檬，轻点气泡旁的空隙看它们上浮。把花挂到杯外，留一朵在玻璃前。'},
+  izu:{title:'伊豆高原',name:'水豚西瓜凉池',time:'12:30',art:'sun',dish:summerPool,kind:'bath',tone:'#176657',
+   menu:'capy pup melon towel yuzu half lily pad duck camellia maple sakura',
+   order:'小水豚',want:'pup',wish:'夏天的大室山绿得像一颗抹茶球。<br>水豚一家都挤在树荫下，等着吃西瓜。',ask:'能给小水豚也留个位置吗？',reply:'“小家伙闭上眼睛的时候，整座山也安静了一秒。”',
+   guide:'这是一座想象中的夏日凉池。试着把西瓜放到小水豚旁，或轻划空水面。点选毛巾后可移到池边，放在水豚头上。'}
+ };
+}
+const isBath=t=>shops[t]?.kind==='bath',liquid=t=>isBath(t)||t==='karuizawa';
+const toppings={
+ apple:['小苹果',72],slice:['苹果片',96],pie:['苹果派',119],cider:['苹果冻',61],spice:['肉桂',113],
+ bean:['咖啡豆',26],madeleine:['玛德琳',78],heart:['奶泡心',61],milk:['拉花',40],
+ sakura:['樱花',49],lemon:['柠檬',84],pinkIce:['樱花冰',54],sakuraIce:['樱花球',112],
+ capy:['水豚',146],pup:['小水豚',91],yuzu:['柚子',48],half:['半枚柚',52],towel:['手巾',70],camellia:['山茶',53],
+ melon:['西瓜',72],duck:['小黄鸭',52],pad:['荷叶',72],lily:['睡莲',58]
+};
+Object.assign(palette,toppings);
+function appleCup(){
+ return [['cider',-22,172,8],['cake',26,173,-10],['vanilla',0,117,0,1.3],['cider',-74,102,-12],['cider',71,99,9],['cider',-18,136,12,.88],['cake',32,148,-8,.89],
+ ['swirl',-4,35,0,1.21],['spice',75,-52,-13,1.05],['pie',-57,-38,-10,1.06],['vanilla',29,-13,9,1.06],['slice',-70,45,32,.96],['slice',-37,58,13],['slice',14,61,-10],['slice',60,49,-26],['mint',80,-24,27,.72],['apple',18,-81,5,.92],['spoon',110,304,17,.84]].map(p=>item(...p))
+}
+function forestCup(){
+ return [['heart',-14,71,0,1.06],['heart',-14,95,0,.75],['heart',-14,111,0,.46],['bean',-74,69,-19,.82],['bean',-64,90,24,.78],['violet',52,100,29,.69],['madeleine',-74,237,-43,1.17,'over'],['blueberry',-10,253,0,.75,'over'],['blueberry',13,245,0,.68,'over'],['spoon',111,238,-12,.69,'over']].map(p=>item(...p))
+}
+function seaGlass(){
+ return [['pinkIce',-27,226,-13],['pinkIce',24,208,24,.9],['lemon',5,161,-15,.93],['sakura',-42,123,-20,.75],['pinkIce',45,113,-17,.82],['pinkIce',-24,79,10,.95],['sakura',24,72,16,.84],['pinkIce',-44,33,-22,1.1],['pinkIce',17,31,13],['lemon',64,-15,17,1.16],['vanilla',-9,0,0,1.2],['sakuraIce',-20,-57,-7,1.09],['mint',-68,-89,-5,.92],['sakura',35,-34,24,1.13],['sakura',62,-6,0,.75],['cherry',6,-112,13,.86],['spoon',107,307,16,.9]].map(p=>item(...p))
+}
+function winterTub(){
+ return [['maple',75,43,24,.74],['yuzu',-78,74,-17,1.09],['yuzu',47,72,15,.82],['half',3,138,-15,1.12],['yuzu',85,136,18,1.05],['camellia',-75,150,-7,1.17],['towel',118,195,23,1.05,'over']].map(p=>item(...p))
+}
+function summerPool(){
+ return [['pad',57,71,4,.94],['lily',69,56,7,.9],['capy',-45,59,-5,1.1],['pup',72,93,5,1.06],['melon',9,144,-7,1.05],['duck',-89,144,-8,.89],['camellia',107,136,19,.74],['yuzu',-39,6,6,.77,'over']].map(p=>item(...p))
+}
+function addNavIcons(){
+ Object.assign(icons,{
+  apple:'M12 7C1 1 1 21 9 21Q12 20 15 21C23 21 23 1 12 7ZM12 7q1-4-3-6M13 6q5 0 6-4-5 0-6 4Z',
+  coffee:'M3 10h14v5a7 6 0 0 1-14 0ZM17 11c7-3 7 7 0 6M8 7Q5 5 8 2M13 7q-2-2 0-5M3 22h16',
+  bath:'M2 13Q1 21 12 21T22 13M3 13Q12 16 21 13M7 10C3 6 10 6 7 3M12 10c-4-4 3-4 0-8M17 10c-4-4 3-4 0-7',
+  sun:'M18 12a6 6 0 1 0-12 0 6 6 0 1 0 12 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
+  sakura:'M12 8C3-2 0 12 7 12c-10 5 1 13 5 5 4 8 15 0 5-5 8 0 6-14-5-4ZM14 12a2 2 0 1 0-4 0 2 2 0 1 0 4 0Z',
+  next:'M9 5l7 7-7 7',prev:'M15 5l-7 7 7 7'
+ })
+}
+function configureStops(t){
+ const nav=$('#place'),s=shops[t],pos=tour.indexOf(t);
+ nav.innerHTML='<button id="prevTown" aria-label="上一站">'+ico('prev')+'</button><button id="chooseTown" aria-label="全部八站，当前'+s.title+'">'+ico(s.art)+'<span>'+s.title+'<small>'+s.time+'</small></span><b>换站</b></button><button id="nextTown" aria-label="下一站">'+ico('next')+'</button>';
+ $('#chooseTown').onclick=visit;
+ $('#prevTown').onclick=()=>travel(tour[(pos+tour.length-1)%tour.length]);
+ $('#nextTown').onclick=()=>travel(tour[(pos+1)%tour.length]);
+ cafe.style.setProperty('--townTone',s.tone||({otaru:'#982e27',tokyo:'#69204c',kyoto:'#275235'})[t]);
+}
+const tour=['otaru','aomori','karuizawa','yuzawa','atami','izu','kyoto','tokyo'];
 function visit(){
- show('选一处窗边','<div id="itinerary"></div><p class="mini">每家店会单独留着你手上那一杯。</p>');
- for(let t of townNames){
-  const btn=document.createElement('button'),s=shops[t];btn.className='line';
-  btn.innerHTML='<i>'+ico(s.art)+'</i><span>'+s.title+' · '+s.name+'</span><small>'+s.time+'</small>';
-  btn.onclick=()=>travel(t);$('#itinerary').append(btn);
+ show('想去哪一站','<div id="itinerary"></div><p class="mini">换站时，会把手上的作品留在原处。</p>');
+ for(const t of tour){
+  const s=shops[t],button=document.createElement('button');
+  button.className='stop';button.dataset.travel=t;button.setAttribute('aria-pressed',t===city);
+  let thumb=document.createElement('canvas');thumb.width=300;thumb.height=148;
+  let g=thumb.getContext('2d');
+  const sample=s.dish();
+  g.save();g.translate(150,42);g.scale(.36,.36);render(g,sample,{town:t,print:true});g.restore();
+  button.append(thumb);
+  let header=document.createElement('strong');header.textContent=s.title;
+  let sub=document.createElement('small');sub.textContent=s.name;
+  button.append(header,sub);
+  if(stashes[t]?.things?.length){let stamp=document.createElement('i');stamp.textContent='续';button.append(stamp)}
+  button.onclick=()=>travel(t);$('#itinerary').append(button);
  }
 }
 
+// Atlas source rectangles. Clip the wash at the sprite boundaries to prevent glowing squares.
+function stageParts(){
+ const bakery={
+  goblet:[41,41,233,275],coffee:[328,51,286,253],soda:[693,26,182,290],apple:[977,41,225,266],
+  slice:[35,376,254,224],pie:[333,356,288,255],cider:[670,360,231,242],spice:[975,364,255,231],
+  bean:[47,690,222,198],madeleine:[340,651,256,272],heart:[651,685,256,206],
+  sakura:[20,963,274,261],lemon:[335,965,267,266],pinkIce:[651,965,256,256],sakuraIce:[951,956,290,277]
+ };
+ const hot={
+  tub:[23,66,332,283],pool:[366,69,357,260],capy:[747,86,339,231],pup:[1124,98,281,201],
+  yuzu:[39,405,308,284],half:[393,416,296,267],towel:[715,414,356,283],camellia:[1099,404,327,269],
+  melon:[30,748,317,293],duck:[393,751,302,277],pad:[730,768,329,254],lily:[1096,747,328,279]
+ };
+ for(const [table,img] of [[bakery,pix.patisserie],[hot,pix.onsen]]){
+  for(const [key,b] of Object.entries(table)){
+   let c=patch(img,...b),g=c.getContext('2d'),f=g.getImageData(0,0,...b.slice(2));
+   let low=img===pix.onsen?15:130;
+   for(let i=3;i<f.data.length;i+=4){
+    const a=clamp((f.data[i]-low)/(243-low),0,1);
+    f.data[i]=255*a*a*(3-2*a);
+   }
+   g.putImageData(f,0,0);pix[key]=c;
+  }
+ }
+ pix.milk=pix.heart;
+}
+const openMask=new Path2D('M-420 -410H420V555H-420Z');
+Object.assign(vessels,{
+ aomori:{sprite:'goblet',x:-134,y:-24,w:268,h:338,r:120,
+  cut:new Path2D('M-270 -280H270V23H115C152 127 78 202 0 208C-78 202 -152 127 -115 23H-270Z'),
+  wall:new Path2D('M-119 22C-119 76 119 76 119 22C151 127 78 208 0 211C-78 208 -151 127 -119 22Z'),
+  edge:new Path2D('M-118 22C-118 76 118 76 118 22')},
+ atami:{sprite:'soda',x:-104,y:-35,w:208,h:354,r:96,
+  cut:new Path2D('M-270 -280H270V1H95L65 238Q63 259 0 259Q-63 259 -65 238L-95 1H-270Z'),
+  wall:new Path2D('M-96 0C-96 37 96 37 96 0L65 238Q64 260 0 260Q-64 260 -65 238Z'),
+  edge:new Path2D('M-96 0C-96 37 96 37 96 0')},
+ karuizawa:{sprite:'coffee',x:-194,y:-22,w:388,h:343,water:[-12,91,106,63]},
+ yuzawa:{sprite:'tub',x:-194,y:-4,w:388,h:322,water:[0,107,166,78]},
+ izu:{sprite:'pool',x:-200,y:14,w:400,h:298,water:[0,126,161,77]}
+});
+const poolMask={};
+for(const [key,v] of Object.entries(vessels))if(v.water){
+ const path=poolMask[key]=new Path2D();path.ellipse(...v.water,0,0,TAU);
+}
+function seasonTray(g,t,print){
+ const v=vessels[t];
+ g.save();
+ shade(g,4,302,liquid(t)?222:184,42,print?'#81553466':'#160808e8');
+ if(!print&&!liquid(t)){
+  if(t==='aomori')g.drawImage(lace,-197,233,394,144);
+  else{
+   g.save();g.translate(0,610);g.scale(1,-1);g.globalAlpha=.18;
+   g.drawImage(assets[v.sprite],v.x,v.y,v.w,v.h);g.restore();
+  }
+ }
+ shade(g,2,299,liquid(t)?191:108,24,print?'#6b34253b':'#230d12c9');
+ g.globalAlpha=liquid(t)?1:.9;g.drawImage(assets[v.sprite],v.x,v.y,v.w,v.h);
+ if(t==='atami'){
+  g.clip(v.wall);g.globalAlpha=.67;
+  g.fillStyle=gradient(g,0,0,0,272,'#fff5e3','#f9b6bb','#ed7894','#ad2d49');
+  g.fillRect(-99,21,198,254);
+ }
+ g.restore();
+}
+function seasonGlass(g,t,shine){
+ if(liquid(t))return;
+ const v=vessels[t];g.save();g.clip(v.wall);
+ g.globalAlpha=.24;g.drawImage(assets[v.sprite],v.x,v.y,v.w,v.h);g.globalAlpha=1;
+ g.fillStyle=gradient(g,-v.r,0,v.r,0,'#93492984','#fff9da66','#fee89708','#ffe0d224','#ae49320f','#fffeea63','#87283e89');
+ g.fillRect(v.x,v.y,v.w,v.h);g.lineCap='round';g.lineWidth=3;g.strokeStyle='#fff8dfa6';
+ g.stroke(new Path2D(t==='aomori'?'M-101 58Q-107 108 -83 145M-71 101Q-65 145 -39 168M89 75Q96 119 69 151':'M-76 41L-62 158M-60 173L-55 218M-48 72L-45 133M67 43L52 181M42 64L37 113'));
+ g.restore();g.save();
+ g.strokeStyle='#b86a409e';g.lineWidth=6;g.stroke(v.edge);
+ g.strokeStyle='#ffe29b';g.lineWidth=3.5;g.stroke(v.edge);
+ g.strokeStyle='#fffee7';g.lineWidth=1.5;g.stroke(v.edge);
+ if(shine!=null){let x=-169+338*shine;g.strokeStyle=gradient(g,x-42,0,x+42,0,'#fff0','#fff','#fff0');g.lineWidth=6;g.stroke(v.edge)}
+ g.restore();
+}
+function milkShape(p){
+ if(artCache.has(p.path))return artCache.get(p.path);
+ let w=1,h=1;
+ for(let [x,y,r] of p.path){w=Math.max(w,Math.abs(x)+r+2);h=Math.max(h,Math.abs(y)+r+2)}
+ w=Math.ceil(w)*2;h=Math.ceil(h)*2;
+ let c=surface(3*w,3*h),g=c.getContext('2d');g.scale(3,3);g.translate(w/2,h/2);
+ for(let [ratio,col] of [[1,'#da9756'],[.86,'#ffe6ba'],[.65,'#fff8e2']]){
+  for(let i=0;i<p.path.length;i++){
+   let [x,y,r]=p.path[i],[a,b,s]=p.path[Math.max(0,i-1)];
+   let n=Math.ceil(Math.hypot(x-a,y-b))||1;
+   for(let j=1;j<=n;j++){
+    let f=j/n,sz=ratio*(s+(r-s)*f)*(p.path.length<4?1:clamp((p.path.length-i+1-f)/5,.25,1));
+    oval(g,a+(x-a)*f,b+(y-b)*f,sz,sz*.8,col);
+   }
+  }
+ }
+ const out={img:c,w,h};artCache.set(p.path,out);return out;
+}
+const isPipe=k=>k==='cream'||k==='milk';
+function floatPlace(p,pt,t){
+ if(p.zone==='over'){
+  let d=p.key==='spoon'?109:161;
+  p.x=clamp(pt.x,-d,d);p.y=clamp(pt.y,-41,262);
+ }else{
+  const [cx,cy,rx,ry]=vessels[t].water;
+  let x=pt.x-cx,y=pt.y-cy;
+  const animal=p.key==='capy'||p.key==='pup';
+  const r=animal?palette[p.key][1]*p.s:0;
+  y+=r*.194;
+  let f=Math.max(1,Math.hypot(x/(rx-(animal?.36*r:5)),y/(ry-7)));
+  p.x=cx+x/f;p.y=cy+y/f-r*.194;
+ }
+ return false;
+}
+const waves=[];
+function ripple(pt,quiet=false){
+ const now=performance.now();
+ if(quiet&&waves.length&&now-waves.at(-1).birth<68)return;
+ waves.push({x:pt.x,y:pt.y,birth:now});if(waves.length>12)waves.shift();
+ if(!quiet){FX.play(city==='atami'?'fizz':'plop',.8);FX.buzz(7)}
+ redraw();
+}
+function floatPose(p,tick){
+ let x=p.x,y=p.y+Math.sin(tick*.0025+p.id*2)*1.52,r=p.r+Math.sin(tick*.0019+p.id)*1.32;
+ for(const a of waves){
+  let dx=p.x-a.x,dy=(p.y-a.y)*1.65,d=Math.hypot(dx,dy);
+  let age=(tick-a.birth)*.001-d/280;if(age<0||age>1.2)continue;
+  let shift=14*Math.sin(12*age)*Math.exp(-4.4*age-d*.005);
+  x+=shift*dx/(d+1);y+=shift*dy/(d+1)*.63;r+=shift*.83;
+ }
+ return {...p,x:clamp(x,p.x-15,p.x+15),y:clamp(y,p.y-11,p.y+11),r:clamp(r,p.r-13,p.r+13)};
+}
+function waterSurface(g,t,tick){
+ if(!tick||!isBath(t))return;
+ g.save();g.clip(poolMask[t]);g.strokeStyle='#fffddd';g.lineWidth=1.6;
+ for(let [x,y,z,a] of flakes.slice(0,22)){
+  g.globalAlpha=.15+.48*Math.max(0,Math.sin(tick*.002+a));
+  oval(g,333*x-165+Math.sin(tick*.002+a)*4,38+y*157,1+z*3,.7+z*.4,'#ffffed');
+ }
+ for(let a of waves){
+  let age=(tick-a.birth)*.001;
+  if(age>1.1||age<0)continue;
+  for(let k=0;k<3;k++){
+   const r=age*245-23*k;if(r<=0)continue;
+   g.globalAlpha=(1-age/1.1)*(.9-.2*k);
+   g.beginPath();g.ellipse(a.x,a.y,r,r*.57,0,0,TAU);g.stroke();
+  }
+ }
+ g.restore();
+}
+function steam(g,t,tick){
+ g.save();g.lineCap='round';
+ const n=t==='yuzawa'?7:3;
+ for(let i=0;i<n;i++){
+  let phase=tick*.001+i*1.81,dx=(i-(n-1)/2)*39;
+  let y=67+Math.sin(i+phase)*14;
+  g.beginPath();g.moveTo(dx,y);
+  for(let j=1;j<23;j++)g.lineTo(dx+Math.sin(j*.39+phase)*9+j*.32,y-j*6);
+  g.strokeStyle=gradient(g,0,y,0,y-132,'#fffef500','#fffef526','#fffef500');
+  g.globalAlpha=.55+.32*Math.sin(phase);
+  for(let w of [22,14,8]){g.lineWidth=w;g.stroke()}
+ }
+ g.restore();
+}
+function sparkling(g,tick){
+ g.save();g.clip(vessels.atami.wall);g.lineWidth=1.15;
+ for(let [x,y,z,a] of flakes.slice(0,58)){
+  let progress=(y+tick*(.00017+z*.0002))%1,xx=x*140-70+Math.sin(a+tick*.004)*3,yy=258-progress*242;
+  g.strokeStyle='#fff8e2';g.globalAlpha=Math.sin(progress*Math.PI)*.89;
+  g.beginPath();g.arc(xx,yy,1+z*2,0,TAU);g.stroke();
+ }
+ if(tick)for(let a of waves){
+  let f=(tick-a.birth)*.001;if(f>1||f<0)continue;
+  for(let i=0;i<10;i++){
+   g.globalAlpha=(1-f)*.91;
+   oval(g,a.x+Math.sin(i*23)*f*42,a.y-f*(89+i*22),1+i%3,1+i%3,'#fff9e6');
+  }
+ }
+ g.restore();
+}
+function breeze(t,g,w,h){
+ g.save();g.beginPath();g.rect(w*.094,h*.115,w*.81,h*.485);g.clip();
+ for(let [x,y,z,a] of flakes.slice(0,city==='atami'?31:19)){
+  let v=(y+t*.000063*(1+z))%1;
+  g.save();g.translate((x*.96+.025+.07*Math.cos(a+t*.001))*w,(.12+v*.48)*h);g.rotate(a+t*.0013);
+  g.globalAlpha=.87*Math.sin(Math.PI*v);
+  const size=2+z*4;
+  if(city==='izu')oval(g,0,0,size*.5,size*.5,'#fff9c4');
+  else if(city==='atami'){
+   oval(g,0,0,size,size*.54,'#ffe5ed');oval(g,1,1,size*.6,size*.29,'#ffacbd');
+  }else{
+   g.scale(1,.7+Math.sin(t*.002+z)*.34);
+   if(city==='aomori')oval(g,0,0,1.45*size,.58*size,z>.5?'#ffa227':'#c94613');
+   else g.drawImage(assets.maple,-size,-size,size*2.6,size*2.6);
+  }
+  g.restore();
+ }
+ g.restore();
+}
+
+// Use a visible, full-resolution image for native press-and-hold and share a file when possible.
+const views={otaru:['window-tall'],kyoto:['portraits',0],tokyo:['portraits',1],aomori:['orchard',0],karuizawa:['orchard',1],yuzawa:['springs',0],izu:['springs',1],atami:['blossom']};
+const cachedViews=new Map();
+function windowView(t){
+ const [name]=views[t];
+ if(!cachedViews.has(name)){
+  const img=new Image();
+  img.src=getComputedStyle(document.documentElement).getPropertyValue('--img-'+name).trim().slice(4,-1).replace(/^["']|["']$/g,'');
+  cachedViews.set(name,img);
+ }
+ return cachedViews.get(name);
+}
+function travelPhoto(entry){
+ const t=entry.city,source=windowView(t),side=views[t][1];
+ const c=surface(1080,1350),g=c.getContext('2d');
+ const w=source.naturalWidth/(side==null?1:2);
+ g.drawImage(source,w*(side||0),0,w,source.naturalHeight,0,0,1080,1350);
+ const shadow=g.createLinearGradient(0,0,0,1350);
+ shadow.addColorStop(0,'#21101cc9');shadow.addColorStop(.25,'#27151f12');shadow.addColorStop(.7,'#120d1314');shadow.addColorStop(1,'#241116d6');g.fillStyle=shadow;g.fillRect(0,0,1080,1350);
+ g.strokeStyle='#fddba4db';g.lineWidth=3;g.strokeRect(29,29,1022,1292);
+ g.save();g.fillStyle='#fff2d3';g.shadowBlur=13;g.shadowColor='#2a140e';g.textAlign='center';
+ g.font='italic 42px Georgia,serif';g.fillText('Parfait Diary',540,107);
+ g.font='bold 38px "Songti SC",serif';g.fillText(shops[t].title+'   ·   '+shops[t].time,540,169);
+ g.font='bold 62px "Songti SC","STSong",serif';g.fillText(entry.name,540,1243,932);g.restore();
+ let left=201,top=liquid(t)?45:160,bottom=373;
+ for(const p of entry.things){
+  const {w,h}=geometry(p),cs=Math.abs(Math.cos(p.r*DEG)),sn=Math.abs(Math.sin(p.r*DEG));
+  let halfY=(h*cs+w*sn)*p.s*.5;
+  left=Math.max(left,Math.abs(p.x)+(w*cs+h*sn)*p.s*.5);
+  top=Math.max(top,halfY-p.y);bottom=Math.max(bottom,p.y+halfY);
+ }
+ const scale=Math.min(464/left,938/(top+bottom));
+ g.save();g.translate(540,1164-scale*bottom);g.scale(scale,scale);
+ render(g,entry.things,{town:t,live:true,still:true});g.restore();
+ return c.toDataURL('image/jpeg',.96);
+}
+function fileFor(url,name){
+ let bin=atob(url.split(',')[1]),buf=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+ return new File([buf],name,{type:'image/jpeg'});
+}
+function savePicture(entry,back){
+ const label=niceName(entry.name).replace(/[^\p{L}\p{N} _-]/gu,'')||'芭菲旅帖';
+ show('保存图片','<div id="styles" class="row"><button class="button" id="windowPic">窗边照</button><button class="button" id="printPic">菜单照</button></div>'+
+ '<img id="bigPic" alt="作品原图，长按可保存"><p id="saveTip" class="mini" role="status"></p>'+
+ '<div class="row"><button id="pictureBack" class="button">返回</button><a class="red" id="jpg">下载 JPG</a><button class="red" id="sharePhoto" hidden>保存到相册</button></div>'+
+ '<div class="row"><a id="png" class="lnk">下载 PNG</a><button id="imagePost" class="lnk">分享作品链接</button></div>');
+ const photo=$('#bigPic'),tip=$('#saveTip'),jpg=$('#jpg'),send=$('#sharePhoto'),png=$('#png');
+ let current=null,choice='';
+ const print=menuPhoto(entry.things,entry.name,1080,entry.city);
+ png.href=print;png.download=label+' · 菜单.png';
+ const setMode=async (mode)=>{
+  choice=mode;
+  $('#windowPic').setAttribute('aria-pressed',String(mode==='window'));
+  $('#printPic').setAttribute('aria-pressed',String(mode==='print'));
+  jpg.hidden=send.hidden=true;photo.hidden=true;png.hidden=mode!=='print';
+  tip.textContent='正在冲洗照片…';
+  try{
+   let img;
+   if(mode==='window'){
+    await windowView(entry.city).decode();
+    if(!photo.isConnected||choice!==mode)return;
+    img=travelPhoto(entry);
+   }else{
+    let pic=new Image();pic.src=print;await pic.decode();
+    if(!photo.isConnected||choice!==mode)return;
+    const canvas=surface(1080,1350);canvas.getContext('2d').drawImage(pic,0,0);
+    img=canvas.toDataURL('image/jpeg',.96);
+   }
+   photo.src=jpg.href=img;photo.hidden=false;jpg.download=label+' · '+(mode==='print'?'菜单':'窗边')+'.jpg';
+   let can=false;
+   try{current=fileFor(img,jpg.download);can=!!navigator.share&&!!navigator.canShare?.({files:[current]})}catch{}
+   send.hidden=!can;jpg.hidden=false;
+   tip.textContent=can?'长按原图，或点「系统分享」选择存储图像。':'手机可长按上方原图保存，也可以下载 JPG。';
+   send.textContent='系统分享';
+  }catch{
+   if(mode==='window'&&photo.isConnected&&choice===mode)return setMode('print');
+   if(photo.isConnected){photo.hidden=false;photo.src=print;tip.textContent='可长按菜单照保存，或下载 PNG。'}
+  }
+ };
+ $('#windowPic').onclick=()=>setMode('window');$('#printPic').onclick=()=>setMode('print');
+ $('#pictureBack').onclick=back;$('#imagePost').onclick=()=>shareCup(entry);
+ send.onclick=async()=>{try{await navigator.share({files:[current]})}catch(err){if(err.name!=='AbortError')tip.textContent='可以改用长按图片或下载 JPG。'}};
+ setMode('window');
+}
+function storageInfo(){
+ show('存档在哪里','<p class="left">菜单册、各站草稿、声音和振动设置都存在这台设备的当前浏览器里。没有账号，也不会自动同步到另一台设备。</p>'+
+ '<p class="left">换手机、换浏览器或清除网站数据后，可能找不到这些作品。隐私窗口关闭后，存档通常会消失。</p>'+
+ '<p class="left">想换到电脑上继续做？选中一份作品，点「分享作品链接」，在电脑打开后点「接着摆」，再存进菜单册。图片只留画面，链接能保留摆法。收到链接的人都可以查看并改作这一份。</p>'+
+ '<div class="row"><button class="button" id="storeback">返回</button><button class="red" id="storeremix">我的菜单册</button></div>');
+ $('#storeback').onclick=book;$('#storeremix').onclick=pages;
+}
 
 // Every link is a still-editable snapshot of one cup. No account, visitor data or album IDs.
 const publicPage='https://clairrrrrrre.github.io/parfait-diary/';
@@ -780,7 +1217,7 @@ function gameURL(loc){
  return loc.origin+folder;
 }
 const street=gameURL(location);
-const ingredientKeys=['strawberry','whole','cherry','blueberry','mint','tuile','swirl','vanilla','cream','cake','jelly','spoon','matcha','tea','maple','mochi','azuki','sorbet','blackberry','violet','crescent','brownie'];
+const ingredientKeys=['strawberry','whole','cherry','blueberry','mint','tuile','swirl','vanilla','cream','cake','jelly','spoon','matcha','tea','maple','mochi','azuki','sorbet','blackberry','violet','crescent','brownie',...Object.keys(toppings)];
 const fail=message=>{throw new Error(message)};
 function currentCup(){
  return {city,name:home?shops[city].name:attemptName||getName(things),things:home?example:things};
@@ -790,14 +1227,15 @@ function niceName(input){
  return Array.from(s).slice(0,16).join('');
 }
 function encodeEntry(entry){
- const data=[1,townNames.indexOf(entry.city)];
+ const t=townNames.indexOf(entry.city),version=t<3?1:2;
+ const data=[version,t];
  const name=new TextEncoder().encode(niceName(entry.name));
  data.push(name.length,...name,entry.things.length);
  const put=n=>{n=Math.round(n);data.push((n>>8)&255,n&255)};
  for(const p of entry.things){
-  data.push(ingredientKeys.indexOf(p.key)+(p.zone==='over'?32:0),p.ripe??9);
+  data.push(ingredientKeys.indexOf(p.key)+(p.zone==='over'?(version===1?32:128):0),p.ripe??9);
   put(p.x*10);put(p.y*10);put((p.r%360)*10);put(p.s*1000);
-  if(p.key==='cream'){
+  if(isPipe(p.key)){
    put(p.path.length);
    for(const q of p.path){put(q[0]*4);put(q[1]*4);data.push(Math.round(q[2]*4))}
   }
@@ -811,18 +1249,19 @@ function decodeEntry(raw){
  let s;try{s=atob(raw.replaceAll('-','+').replaceAll('_','/'))}catch{bad()}
  let i=0;
  const byte=()=>i<s.length?s.charCodeAt(i++):bad(),num=()=>((byte()<<8|byte())<<16)>>16;
- if(byte()!==1)bad();
+ const version=byte();if(version!==1&&version!==2)bad();
+ const flag=version===1?32:128;
  const town=townNames[byte()],len=byte();
  if(!town||len>64)bad();
  const name=niceName(new TextDecoder().decode(Uint8Array.from({length:len},byte)))||shops[town].name;
  let count=byte(),list=[];
  if(!count||count>100)bad();
  for(let id=1;id<=count;id++){
-  let tag=byte(),key=ingredientKeys[tag&31],ripe=byte(),x=num()/10,y=num()/10,r=num()/10,scale=num()/1000;
-  if(tag>=64||!shops[town].menu.split(' ').includes(key)||ripe>9||Math.abs(x)>245||y< -210||y>390||Math.abs(r)>360||scale<.45||scale>1.88)bad();
-  let p={id,key,x,y,r,s:scale,zone:tag&32?'over':'bowl',seed:id};
+  let tag=byte(),key=ingredientKeys[tag&(flag-1)],ripe=byte(),x=num()/10,y=num()/10,r=num()/10,scale=num()/1000;
+  if(tag>=flag*2||!shops[town].menu.split(' ').includes(key)||ripe>9||Math.abs(x)>245||y< -210||y>390||Math.abs(r)>360||scale<.45||scale>1.88)bad();
+  let p={id,key,x,y,r,s:scale,zone:tag&flag?'over':'bowl',seed:id};
   if(ripe<9)p.ripe=ripe;
-  if(key==='cream'){
+  if(isPipe(key)){
    const size=num();if(size<1||size>900)bad();
    let total=0;p.path=[];
    for(let j=0;j<size;j++){
@@ -847,15 +1286,16 @@ function loadGift(entry){
   if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch{}
  };
  if(prior?.length&&!album.some(a=>a.city===t&&JSON.stringify(a.things)===JSON.stringify(prior))){
-  ask('接着摆这一杯','会替换'+shops[t].title+'的未存草稿，菜单册里的作品会保留。','换一杯',go,()=>gift(entry));
+  ask('接着摆这份作品','会替换'+shops[t].title+'的未存草稿，菜单册里的作品会保留。','换一份',go,()=>gift(entry));
  }else go();
 }
 function gift(entry){
- show('收到一杯芭菲','<img alt="收到的芭菲" id="photo"><p id="giftTitle"></p>'+
+ show('收到一张旅帖','<img alt="收到的作品" id="photo"><p id="giftTitle"></p>'+
  '<div class="row"><button class="button" id="stay">先看看店</button><button class="red" id="adopt">接着摆</button></div>'+
- '<button class="lnk" id="relay">分享这份配方</button>');
+ '<div class="row"><button class="lnk" id="receivePhoto">保存图片</button><button class="lnk" id="relay">分享作品链接</button></div>');
  $('#photo').src=menuPhoto(entry.things,entry.name,650,entry.city);
  $('#giftTitle').textContent=shops[entry.city].title+' · '+entry.name;
+ $('#receivePhoto').onclick=()=>savePicture(entry,()=>gift(entry));
  $('#adopt').onclick=()=>loadGift(entry);
  $('#stay').onclick=()=>travel(entry.city);$('#relay').onclick=()=>shareCup(entry);
 }
@@ -880,22 +1320,22 @@ async function copyText(value,btn,feedback){
  }
 }
 function shareCup(entry){
- if(!entry.things.length){toast('先放一点食材吧');closeSheet();return}
+ if(!entry.things.length){toast('先放点东西吧');closeSheet();return}
  let link=inviteLink(entry);
  const game=street+'#'+entry.city;
- show('寄出这杯','<img alt="只分享这杯" id="photo">'+
+ show('分享作品链接','<img alt="只分享当前作品" id="photo">'+
   '<p class="mini" id="hintShare"></p><textarea id="postText" aria-label="可复制的链接" hidden readonly></textarea>'+
-  '<div class="row"><button id="copyShop" class="button">只发游戏</button><button class="red" id="copyGift">复制这杯链接</button></div>'+
+  '<div class="row"><button id="copyShop" class="button">只发游戏</button><button class="red" id="copyGift">复制作品链接</button></div>'+
   '<div class="row"><button class="lnk" id="nativePost">系统分享</button><button class="lnk" id="dotPost">邀请 Dot</button></div>');
  $('#photo').src=menuPhoto(entry.things,entry.name,480,entry.city);
  const hint=$('#hintShare');
- hint.textContent=link.length>4000?'奶油笔画较多，链接有点长。若聊天截断，请分段发给朋友，在「和 Dot 一起做」里拼好打开。':'拿到这杯链接的人能看到名字和摆法，可以接着做。菜单册仍留在你的浏览器里。';
+ hint.textContent=link.length>4000?'手绘笔画较多，链接有点长。若聊天截断，请分段发给朋友，在「和 Dot 一起做」里拼好打开。':'拿到作品链接的人能看到名字和摆法，可以接着做。菜单册仍留在你的浏览器里。';
  $('#copyGift').onclick=e=>copyText(link,e.currentTarget,hint);
  $('#copyShop').onclick=e=>copyText(game,e.currentTarget,hint);
  $('#nativePost').hidden=!navigator.share||link.length>7000;
  $('#nativePost').onclick=async()=>{
   try{await navigator.share({title:'芭菲旅帖 · '+niceName(entry.name),url:link})}
-  catch(e){if(e.name!=='AbortError')hint.textContent='可以改用「复制这杯链接」。'}
+  catch(e){if(e.name!=='AbortError')hint.textContent='可以改用「复制作品链接」。'}
  };
  $('#dotPost').onclick=()=>exchange(entry);
 }
@@ -904,22 +1344,24 @@ function cardText(t){
 }
 function brief(t,entry){
  const menu=shops[t].menu.split(' ').map(k=>palette[k][0]).join('、');
- const base=t==='kyoto'?'杯口 y=0，底部 y=200，从左右各 95 收到各 30':t==='tokyo'?'杯口 y=12，底部 y=120，从左右各 150 收到各 32':'杯口 y=60，底部 y=175，从左右各 140 收到各 55';
- const ref=entry?.things?.length?'送你一杯，你可以先看看，再回赠我一杯。'+inviteLink(entry):'请你来玩 '+street+'#'+t;
- return ref+'\nDot，请在'+shops[t].title+'的喫茶店为我设计一杯属于你的芭菲。想看你会选什么、为什么取这个名字。可以在网页的「和 Dot 一起做」里试摆，或直接回我一段文字配方。\n第一行按这个格式写，最后一项换成你起的名字（16 字内）\n芭菲旅帖｜'+shops[t].title+'｜给你的季节\n接下来每行「食材名 x y 角度 缩放百分数」，用空格，数字不加单位，从后到前约 10 到 18 件，允许重复。比如「香草球 0 48 0 90」。\n可用食材有'+menu+'。杯子中央 x=0，左负右正，向下为正。'+base+'。先填杯底，再放顶层，装饰可高到 y=-88，缩放建议 65 到 125。银匙放在 110 300。只把配方放在代码块中，感想写在外面。';
+ const base=liquid(t)?(isBath(t)?'水面中央 y=108，沿椭圆放小物，x 在正负 128 内，y 在 58 到 161 之间':'咖啡中央 x=-12 y=91，左右各 88，上下各 53，点心可放在 y=240 的杯碟上'):t==='atami'?'杯口 y=0，杯底 y=230，从左右各 92 收到各 60':t==='aomori'?'杯口 y=20，杯底 y=176，左右各 110':t==='kyoto'?'杯口 y=0，底部 y=200，从左右各 95 收到各 30':t==='tokyo'?'杯口 y=12，底部 y=120，从左右各 150 收到各 32':'杯口 y=60，底部 y=175，从左右各 140 收到各 55';
+ const ref=entry?.things?.length?'送你一份作品。'+inviteLink(entry):'请你来玩 '+street+'#'+t;
+ const idea=isBath(t)?'布置一池属于你的风景':t==='karuizawa'?'为我做一杯林间咖啡':'为我做一杯自己的甜品';
+ const tip=liquid(t)?'先放大件，再放装饰。':'先填杯底，再放顶层，装饰可高到 y=-88。';
+ return ref+'\nDot，请你在'+shops[t].title+idea+'。想知道你为什么取这个名字。可以在网页的「和 Dot 一起做」里试摆，或直接回我一段文字配方。\n第一行按这个格式写，最后一项换成你起的名字（16 字内）\n芭菲旅帖｜'+shops[t].title+'｜给你的季节\n接下来每行「名称 x y 角度 缩放百分数」，用空格，数字不加单位，从后到前约 '+(liquid(t)?'5 到 10':'10 到 18')+' 件，允许重复。比如「'+palette[shops[t].want][0]+' 0 84 0 90」。\n可用的有'+menu+'。中央 x=0，左负右正，向下为正。'+base+'。'+tip+'缩放建议 65 到 125。只把配方放在代码块中，感想写在外面。';
 }
 function parseCard(input){
  let src=String(input).trim();
- if(src.length>520000)fail('内容太长了，请只贴一杯的配方。');
+ if(src.length>520000)fail('内容太长了，请只贴一份的配方。');
  let lines=src.split(/\r?\n/).map(x=>x.trim());
  let start=lines.findIndex(x=>/^芭菲旅帖\s*[|｜]/.test(x));
  if(start<0){
   let m=src.match(/#cup=([\w-]+)/);if(m)return decodeEntry(m[1]);
-  fail('第一行请写「芭菲旅帖｜城市｜名字」，也可以直接粘贴这杯的链接。');
+  fail('第一行请写「芭菲旅帖｜城市｜名字」，也可以直接粘贴作品链接。');
  }
  let [,place,title]=lines[start].split(/[|｜]/).map(x=>x.trim());
  const town=townNames.find(k=>shops[k].title===place);
- if(!town||!niceName(title))fail('请填小樽、京都或东京，再给芭菲起个名字。');
+ if(!town||!niceName(title))fail('请填写旅帖里的站名，再给作品起个名字。');
  let list=[];
  for(let j=start+1;j<lines.length;j++){
   if(/^\x60\x60\x60/.test(lines[j]))break;
@@ -928,25 +1370,28 @@ function parseCard(input){
   const key=shops[town].menu.split(' ').find(k=>palette[k][0]===label);
   if(!key||values.length!==4||!values.every(v=>Number.isFinite(Number(v))))fail('第 '+(j+1)+' 行没认出来。试试「香草球 0 48 0 90」。');
   let [x,y,r,scale]=values.map(Number);
-  if(Math.abs(x)>200||y< -158||y>(key==='spoon'?335:230)||scale<45||scale>188||Math.abs(r)>360)fail('第 '+(j+1)+' 行超出杯子范围，请检查位置和大小。');
+  if(Math.abs(x)>200||y< -158||y>(key==='spoon'?335:liquid(town)||town==='atami'?294:230)||scale<45||scale>188||Math.abs(r)>360)fail('第 '+(j+1)+' 行超出范围，请检查位置和大小。');
   let p={key,x,y,r,s:scale/100,id:list.length+1,zone:key==='spoon'?'over':'bowl',seed:j};
-  if(key==='cream')p.path=[[0,0,26]];
-  if(key!=='spoon'){
+  if(isPipe(key))p.path=[[0,0,key==='milk'?9:26]];
+  if(liquid(town)){
+   if(['towel','madeleine','spoon'].includes(key)||y>207&&key!=='milk')p.zone='over';
+   floatPlace(p,p,town);
+  }else if(key!=='spoon'){
    p.y=Math.min(lowest(town),y);
    let edge=boundAt(town,p.y);p.x=clamp(x,-edge,edge);
   }
-  list.push(p);if(list.length>100)fail('一杯至多放 100 件。');
+  list.push(p);if(list.length>100)fail('一份至多放 100 件。');
  }
- if(!list.some(p=>p.key!=='spoon'))fail('配方里还缺食材。');
+ if(!list.some(p=>p.key!=='spoon'))fail('配方里还缺点东西。');
  return {name:niceName(title),city:town,things:list};
 }
 function exchange(entry=null){
  let t=entry?.city||city;
- show('和 Dot 一起做','<p class="left">复制邀请给 Dot，让它为你做一杯。把收到的文字配方或朋友的这杯链接贴在下方。</p>'+
+ show('和 Dot 一起做','<p class="left">复制邀请给 Dot，让它为你做一份作品。把收到的文字配方或朋友的作品链接贴在下方。</p>'+
  '<div class="row"><button id="copyInvite" class="red">复制'+shops[t].title+'邀请</button><button id="examplePost" class="button">填入示例</button></div>'+
  '<p class="mini" id="hintShare">也可以把这里的配方格式发给朋友。</p><textarea id="inviteText" aria-label="给 Dot 的邀请" hidden readonly></textarea><label for="postText">收配方</label>'+
- '<textarea id="postText" aria-label="收配方" placeholder="芭菲旅帖｜'+shops[t].title+'｜给你的季节&#10;香草球 0 48 0 90"></textarea>'+
- '<div class="row"><button class="button" id="cancelPost">返回旅帖</button><button id="readPost" class="red">看看这杯</button></div>');
+ '<textarea id="postText" aria-label="收配方" placeholder="芭菲旅帖｜'+shops[t].title+'｜给你的季节&#10;'+palette[shops[t].want][0]+' 0 84 0 90"></textarea>'+
+ '<div class="row"><button class="button" id="cancelPost">返回旅帖</button><button id="readPost" class="red">看看作品</button></div>');
  $('#copyInvite').onclick=e=>copyText(brief(t,entry),e.currentTarget,$('#hintShare'));
  $('#cancelPost').onclick=book;
  $('#examplePost').onclick=()=>{$('#postText').value=cardText(t)};
@@ -962,7 +1407,7 @@ function dotSeat(){
  show('给 Dot 的一封信','<p class="left">京都的青枫落下来了。Dot，想请你为我做一杯芭菲。你会把哪个季节藏进杯子里？</p>'+
   '<p class="left">今天有'+shops.kyoto.menu.split(' ').map(k=>palette[k][0]).join('、')+'。</p>'+
   '<div class="row"><button class="button" id="dotVisit">进店摆一杯</button><button class="red" id="dotTry">用配方试摆</button></div>'+
-  '<p class="mini">做好后，点「寄出这杯」复制链接。也可以把文字配方回给我。</p>'+
+  '<p class="mini">做好后，点「分享作品链接」复制链接。也可以把文字配方回给我。</p>'+
   '<details><summary>文字配方怎么写</summary><p class="left" id="dotFormat"></p></details>');
  $('#dotFormat').textContent=brief('kyoto').split('第一行').pop().replace(/^按/,'第一行按');
  $('#dotFormat').style.whiteSpace='pre-line';
@@ -975,7 +1420,7 @@ function agentTools(){
  if(typeof registry?.registerTool!=='function')return;
  let controller=new AbortController();
  const add=tool=>{try{Promise.resolve(registry.registerTool(tool,{signal:controller.signal})).catch(()=>{})}catch{}};
- add({name:'parfait_menu',description:'Get the ingredient names, glass geometry and recipe format for these three cafes.',inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true},execute:async()=>({cities:townNames.map(t=>({name:shops[t].title,ingredients:shops[t].menu.split(' ').map(k=>palette[k][0]),example:cardText(t),bottom:lowest(t)})),format:'芭菲旅帖｜城市｜名字 then one line per item from back to front: 食材 x y rotation_degrees scale_percent. Center x=0. y increases down. Default scale 100. Rim near 0 in 京都 or 东京, at 60 in 小樽.'})});
+ add({name:'parfait_menu',description:'Get the ingredient names, glass geometry and recipe format for these eight locations.',inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true},execute:async()=>({cities:townNames.map(t=>({name:shops[t].title,ingredients:shops[t].menu.split(' ').map(k=>palette[k][0]),example:cardText(t),surface:vessels[t]?.water,bottom:lowest(t)})),format:'芭菲旅帖｜城市｜名字 then one line per item from back to front: 食材 x y rotation_degrees scale_percent. Center x=0. y increases down. Default scale 100. Rim near 0 in 京都 or 东京, at 60 in 小樽.'})});
  add({name:'preview_parfait',description:'Preview your custom recipe and get its playable URL. Does not send, replace drafts or save.',inputSchema:{type:'object',properties:{recipe:{type:'string'}},required:['recipe'],additionalProperties:false},execute:async arg=>{
   try{
    if(typeof arg?.recipe!=='string'||gesture)return {error:'Paste a text recipe when a gesture is not active.'};
@@ -1014,6 +1459,7 @@ const icons={
  heart:'M12 20C2 13 1 10 3 6s7-3 9 1c2-4 7-5 9-1s1 7-9 14z',
  snow:Array.from({length:6},(_,i)=>{let a=i*TAU/6,c=Math.cos(a),s=Math.sin(a);return 'M12 12l'+(10*c)+' '+(10*s)+'M'+(12+8.3*c-2.45*s)+' '+(12+8.3*s+2.45*c)+'L'+(12+5.6*c)+' '+(12+5.6*s)+'L'+(12+8.3*c+2.45*s)+' '+(12+8.3*s-2.45*c)}).join(' ')
 };
+addNavIcons();
 function ico(key){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="'+(key==='snow'?1.25:1.65)+'" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[key]+'"/></svg>'}
 const sprig='<svg viewBox="0 0 72 54" aria-hidden="true" fill="currentColor"><path d="M70 42Q34 43 13 11Q35 40 70 40 M49 38Q30 50 22 39Q34 36 49 38 M33 30Q14 34 8 22Q18 21 33 30 M44 36Q40 15 31 13Q30 26 44 36M60 41Q53 28 49 30Q48 38 60 41 M23 22Q8 18 7 5Q17 8 23 22M25 21Q17 10 23 5Q29 13 25 21 M49 7Q50 15 57 16Q50 17 49 25Q48 17 41 16Q48 15 49 7"/><circle cx="58" cy="26" r="2.2"/><circle cx="16" cy="36" r="2.2"/><circle cx="42" cy="47" r="2"/></svg>';
 all('[data-ico]').forEach(el=>el.innerHTML=ico(el.dataset.ico));
@@ -1036,7 +1482,7 @@ function toast(msg,duration=1800){
  clearTimeout(notice);let el=$('#toast');el.textContent=msg;el.classList.toggle('show',!!msg);
  notice=setTimeout(()=>el.classList.remove('show'),duration);
 }
-function item(key,x,y,r=0,s=1,zone=key==='spoon'?'over':'bowl'){
+function item(key,x,y,r=0,s=1,zone=['spoon','madeleine','towel'].includes(key)?'over':'bowl'){
  return {key,id:nextId++,x,y,r,s,zone,seed:Math.floor(Math.random()*1e6)};
 }
 function firstCup(){
@@ -1067,11 +1513,16 @@ function recalc(){
   if(w<540&&h/w>1.6)foot=Math.min(h*.817,h*.53+s*191);
  }
  s=Math.max(.12,s);
- view={w,h,d,s,cx:w/2,cy:foot-294*s,vertical};
+ let cy=foot-294*s;
+ if(liquid(city)){
+  s=Math.max(.12,Math.min(w/407,(foot-ceiling+13)/379));
+  cy=foot-s*301;
+ }
+ view={w,h,d,s,cx:w/2,cy,vertical};
  for(let c of [stage,sky]){
   c.width=Math.round(w*(c===stage?d:1));c.height=Math.round(h*(c===stage?d:1));
  }
- stage.setAttribute('aria-label',home?shops[city].title+shops[city].name+'，点一下改作示范杯':'拖食材入杯，或点选食材再点杯子');
+ stage.setAttribute('aria-label',home?shops[city].title+shops[city].name+'，点一下改作示范':'从托盘拖入，或先点选再放下');
  if(started){draw();snowfall(performance.now(),true)}
 }
 function redraw(){if(!frame)frame=requestAnimationFrame(t=>{frame=0;draw(t)})}
@@ -1098,7 +1549,8 @@ function snowfall(t,once=false){
  if(!started||(!once&&(reduced.matches||t-lastSnow<40||document.hidden||dialog.open)))return;
  lastSnow=t;let {w,h,vertical}=view,g=sky.getContext('2d');
  g.clearRect(0,0,w,h);if(reduced.matches)return;
- if(city!=='otaru'){weather(t,g,w,h,vertical);return}
+ if(liquid(city)||city==='atami')redraw();
+ if(city!=='otaru'&&city!=='yuzawa'){weather(t,g,w,h,vertical);return}
  for(let [fx,fy,z,phase] of flakes){
   const u=.095+fx*.81+Math.sin(t*.00055+phase)*.018;
   let v=(fy+t*.000036*(1+z*1.3))%1;
@@ -1153,7 +1605,8 @@ function freeFall(p){
 function bounce(p,v=1,soft=false,fall=null){
  const duration=fall&&fall.y<-3?Math.sqrt(-fall.y/2220):0;
  const impact=()=>{
-  FX.play(p.key,clamp(v+duration*.74,.54,1.21),soft);
+  if(isBath(city)&&p.zone==='bowl')ripple(p);
+  else FX.play(p.key,clamp(v+duration*.74,.54,1.21),soft);
   FX.buzz(p.key==='jelly'?[8,28,6]:9);
   const q=fall?.support;
   if(q&&things.includes(q)&&(soft||q.key==='jelly')&&!reduced.matches){
@@ -1231,7 +1684,8 @@ function ui(){
  stage.classList.toggle('drawing',!!tool);
  const hints={whole:ripeness<8?'整莓在慢慢变红，点杯子留住此刻的颜色':'整莓熟透了，放好后双击可切开',cream:'按住挤花，慢走更厚，抬手收尖',strawberry:'轻点放一片，沿杯口划弧排一圈',spoon:'在杯边放下银匙，听听它的声音'};
  const message=tool?hints[tool]||('点杯子摆放'+palette[tool][0]+'，再点食材可取消'):things.length?(things.length<3?(city==='otaru'?'点草莓片划弧排列，点裱花挤奶油':'点裱花挤奶油，点杯中食材调整层次'):'拖动调整，轻点食材可旋转、缩放'):'拖入杯中自然落下，点选再点杯子可定位置';
- $('#hint').innerHTML=ico('help')+message;
+ const tip=isBath(city)?(tool?'轻点放下'+palette[tool][0]+'，再点托盘可取消':'放入小物，轻划空水面，看看谁会漂过来'):city==='karuizawa'?(tool==='milk'?'在咖啡上慢慢画线，轻点留下一滴奶泡':tool?'轻点摆放'+palette[tool][0]+'，再点托盘可取消':'点「拉花」画奶泡，试着把点心放在杯碟上'):city==='atami'&&!tool?'轻点杯里的空隙，气泡会浮上来':message;
+ $('#hint').innerHTML=ico('help')+tip;
  for(let el of all('.food')){
   const on=tool===el.dataset.key;el.classList.toggle('on',on);el.setAttribute('aria-pressed',String(on));
  }
@@ -1240,13 +1694,15 @@ function neighbour(i,step){
  for(let k=i+step;k>=0&&k<things.length;k+=step)if(things[k].zone===things[i].zone)return k;
  return -1;
 }
+function zoneName(over){return isBath(city)?(over?'池边':'水中'):city==='karuizawa'?(over?'杯碟':'咖啡'):(over?'杯外':'杯内')}
 function updateDepth(p){
  $('#depth').hidden=!p||home;
  if(!p)return;
  const same=things.filter(a=>a.zone===p.zone),i=things.indexOf(p);
  const n=same.length-same.indexOf(p),over=p.zone==='over';
- $('#depth span').innerHTML='<strong>'+palette[p.key][0]+'</strong> · '+(over?'杯外':'杯内')+' · 从前数第 '+n+' 层';
- $('#zone').disabled=p.key==='spoon';$('#zone').textContent=over?'放回杯内':'挂到杯外';
+ $('#depth span').innerHTML='<strong>'+palette[p.key][0]+'</strong> · '+zoneName(over)+' · 从前数第 '+n+' 层';
+ $('#zone').disabled=p.key==='spoon'||p.key==='milk';
+ $('#zone').textContent=isBath(city)?(over?'放回水中':'移到池边'):city==='karuizawa'?(over?'放入咖啡':'放到杯碟'):over?'放回杯内':'挂到杯外';
  for(let cmd of ['front','rear'])$('#tools [data-cmd='+cmd+']').disabled=neighbour(i,cmd==='front'?1:-1)<0;
 }
 function edit(cmd){
@@ -1264,6 +1720,7 @@ function edit(cmd){
  else if(cmd==='zone'){
   p.zone=p.zone==='over'?'bowl':'over';
   if(p.zone==='bowl')settle(p,p,false);
+  else if(liquid(city)){p.x=clamp(p.x,-113,113);p.y=isBath(city)?202:244}
   things.splice(j,1);things.push(p);FX.play('glass',.48);
  }else{
   if(cmd==='left'||cmd==='right')p.r=(p.r+(cmd==='right'?12:-12))%360;
@@ -1299,9 +1756,10 @@ function inBounds(pt,k){
  let r=stage.getBoundingClientRect();
  if(pt.cx<r.left||pt.cx>=r.right||pt.cy<r.top||pt.cy>r.bottom)return false;
  if(k==='spoon')return Math.abs(pt.x)<242&&pt.y>=-135&&pt.y<385;
- return Math.abs(pt.x)<193&&pt.y>=-185&&pt.y<223;
+ return Math.abs(pt.x)<205&&pt.y>=-185&&pt.y<(liquid(city)||city==='atami'?309:223);
 }
 function settle(p,xy,placing){
+ if(liquid(city))return floatPlace(p,xy,city);
  let x=xy.x,y=xy.y,soft=false;
  if(p.key==='spoon'){
   y=clamp(y,-82,310);x=clamp(x,-Math.min(184,view.w/view.s*.5-77),Math.min(184,view.w/view.s*.5-77));
@@ -1331,7 +1789,7 @@ function down(e,trayKey){
  if(dialog.open||!started||e.button!==0)return;
  const pt=pointer(e);
  if(home){
-  if(!trayKey&&picked(pt)){newCup(example,false,'改作示范杯');if(!home)toast('点选食材就能调整，拖回托盘可取下')}
+  if(!trayKey&&picked(pt)){newCup(example,false,'改作示范');if(!home)toast('轻点调整，拖回托盘可取下')}
   else if(!trayKey&&onPlate(pt))FX.play('glass');
   return;
  }
@@ -1347,6 +1805,10 @@ function down(e,trayKey){
  const target=trayKey||tool?null:picked(pt),key=trayKey||tool||target?.key;
  if(!key){
   focus=null;ui();redraw();
+  if(isBath(city)&&tester.isPointInPath(poolMask[city],pt.x,pt.y)){
+   e.currentTarget.setPointerCapture(e.pointerId);gesture={pid:e.pointerId,swim:true};ripple(pt);return;
+  }
+  if(city==='atami'&&insideProfile(pt.x,pt.y)&&pt.y>0){ripple(pt);return}
   if(onPlate(pt)||Math.abs(pt.x)<152&&pt.y>10&&pt.y<226){FX.play('glass',.69);FX.buzz(6);motion.set(-1,{start:performance.now(),shine:true});redraw()}
   return;
  }
@@ -1358,7 +1820,7 @@ function down(e,trayKey){
  if(target){motion.delete(target.id);focus=target.id;ui();redraw()}
  if(!trayKey&&!target&&inBounds(pt,key)){
   a.valid=true;
-  if(key==='cream'){pipe(a,pt);a.moved=true}
+  if(isPipe(key)){pipe(a,pt);a.moved=true}
   else {a.preview=[a.part];settle(a.part,pt,false);a.anchor=pt}
   redraw();
  }
@@ -1372,13 +1834,15 @@ function ghost(a,pt){
  Object.assign(el.style,{left:pt.cx-width/2+'px',top:pt.cy-height/2-23+'px',width:width+'px',height:height+'px'});el.hidden=false;
 }
 function pipe(a,pt){
- const y=clamp(pt.y,-144,lowest(city)),edge=boundAt(city,y),x=clamp(pt.x,-edge,edge),t=pt.t;
+ const milk=a.key==='milk',r=milk?8:18;
+ let y=clamp(pt.y,-144,lowest(city)),edge=boundAt(city,y),x=clamp(pt.x,-edge,edge),t=pt.t;
+ if(milk){const dot={key:'milk'};floatPlace(dot,pt,city);x=dot.x;y=dot.y}
  if(!a.points.length){
-  a.points.push([x,y,18]);a.last={x,y,t};a.thick=18;FX.squeeze(.1);
+  a.points.push([x,y,r]);a.last={x,y,t};a.thick=r;FX.squeeze(.1);
  }else{
   const L=a.last,ds=Math.hypot(x-L.x,y-L.y);if(ds<2.9||a.points.length>=650)return;
   const speed=clamp(ds/Math.max(5,t-L.t)/1.4,0,1);
-  a.thick=a.thick*.7+(22-12*speed)*.3;FX.squeeze(speed);
+  a.thick=a.thick*.7+(milk?9-6*speed:22-12*speed)*.3;FX.squeeze(speed);
   const n=Math.ceil(ds/4.1);
   for(let i=1;i<=n;i++)a.points.push([L.x+(x-L.x)*i/n,L.y+(y-L.y)*i/n,a.thick]);
   a.last={x,y,t};
@@ -1412,6 +1876,7 @@ function petals(a,pt){
 function move(e){
  const a=gesture;if(!a)return;
  const pt=pointer(e);
+ if(a.swim){if(e.pointerId===a.pid&&tester.isPointInPath(poolMask[city],pt.x,pt.y))ripple(pt,true);return}
  if(a.pinch){
   const pin=a.pinch;
   if(e.pointerId===a.pid)a.current=pt;
@@ -1431,16 +1896,16 @@ function move(e){
  let offset=pt.touch?Math.min(32/view.s,44):0;
  if(!a.tray&&!target&&a.key==='strawberry')offset=0;
  if(target)offset*=Math.min(1,distance(pt,a.origin)*view.s/85);
- if(!a.tray&&a.key==='cream'&&!target)offset=0;
+ if((!a.tray&&isPipe(a.key)&&!target)||liquid(city)&&target)offset=0;
  let xy={...pt,x:target?target.x+pt.x-a.origin.x:pt.x,y:(target?target.y+pt.y-a.origin.y:pt.y)-offset};
  a.valid=inBounds(xy,a.key);
  if(a.valid){
-  if(!target&&a.key==='cream'){
+  if(!target&&isPipe(a.key)){
    // Do not draw from the lip up the entire length of a dragged pastry bag.
    if(!a.tray||a.points.length||a.parked&&pt.t-a.parked.t>100&&distance(a.parked,xy)<28)pipe(a,xy);
    else {
     if(!a.parked||distance(a.parked,xy)>22)a.parked={...xy};
-    a.preview=[{...a.part,x:xy.x,y:xy.y,path:[[0,0,17]]}];a.last=xy;
+    a.preview=[{...a.part,x:xy.x,y:xy.y,path:[[0,0,a.key==='milk'?8:17]]}];a.last=xy;
    }
   }else if(!target&&a.key==='strawberry'&&petals(a,xy)){
    // The arc preview contracts when the finger retraces its path.
@@ -1456,6 +1921,7 @@ function move(e){
 function insideContains(r,p){return p.cx>=r.left&&p.cx<=r.right&&p.cy>=r.top&&p.cy<=r.bottom}
 function release(e){
  const a=gesture;if(!a||e.pointerId!==a.pid&&a.pinch?.pid!==e.pointerId)return;
+ if(a.swim){gesture=null;return}
  if(!a.pinch&&(distance(pointer(e),a.current)>.8||a.moved&&a.tray))move(e);
  gesture=null;FX.stop();$('#ghost').hidden=$('#receptacle').hidden=true;
  if(!a.moved&&a.tray){choose(a.key);return}
@@ -1472,20 +1938,20 @@ function release(e){
   motion.delete(a.target.id);checkpoint();things=things.filter(p=>p.id!==a.target.id);focus=null;FX.play('page');FX.buzz();changed();return;
  }
  if(a.valid&&a.preview?.length){
-  if(things.length+a.preview.length>100&&!a.target){toast('杯子装满啦，取下一点再放吧');redraw();return}
+  if(things.length+a.preview.length>100&&!a.target){toast('已经摆满啦，取下一点再放吧');redraw();return}
   checkpoint();
-  if(a.key==='cream'&&!a.target&&a.points.length<3){
-   let q=a.preview[0];q.path=[[0,0,clamp(15+(performance.now()-a.start)*.018,16,32)]];
+  if(isPipe(a.key)&&!a.target&&a.points.length<3){
+   let q=a.preview[0];if(a.key==='milk')floatPlace(q,q,city);q.path=[[0,0,a.key==='milk'?clamp(6+(performance.now()-a.start)*.02,7,16):clamp(15+(performance.now()-a.start)*.018,16,32)]];
   }
   if(a.target){
    things=things.map(p=>p.id===a.target.id?a.preview[0]:p);
   }else things=things.concat(a.preview);
   tool=null;focus=a.target?a.target.id:null;
-  const falling=a.tray&&!a.arc&&a.key!=='cream'&&a.key!=='spoon';
+  const falling=!liquid(city)&&a.tray&&!a.arc&&!isPipe(a.key)&&a.key!=='spoon';
   a.preview.forEach((p,i)=>{
    if(i===a.preview.length-1){
     const fall=falling?freeFall(p):null;
-    bounce(p,a.target?.65:a.key==='cream'?.34:1,a.soft||fall?.soft,fall);
+    bounce(p,a.target?.65:isPipe(a.key)?.34:1,a.soft||fall?.soft,fall);
    }
    else motion.set(p.id,{start:performance.now()+i*19,time:0,side:1,strength:.63});
   });
@@ -1513,7 +1979,7 @@ function listen(){
  $('#book').onclick=()=>{if(!gesture)book()};
  $('#hint').onclick=help;
  $('#back').onclick=windowSeat;$('#shop').onclick=visit;$('#zone').onclick=()=>edit('zone');
- $('#remix').onclick=()=>newCup(example,false,'从示范杯开始改作');
+ $('#remix').onclick=()=>newCup(example,false,'从示范开始改作');
  $('#make').onclick=()=>draft?.things.length?enter(draft.things,draft.commission,draft.name,draft.berryTime):enter();
  $('#undo').onclick=()=>step(true);$('#redo').onclick=()=>step(false);
  $('#layers').onclick=layers;$('#clear').onclick=clearCup;$('#finish').onclick=()=>finish();
@@ -1555,22 +2021,27 @@ function ask(title,details,action,yes,back=closeSheet){
 function book(){
  const line=(id,ic,note,sub)=>'<button class="line" id="'+id+'"><i>'+ico(ic)+'</i><span>'+note+'</span><small>'+sub+'</small></button>';
  show('芭菲旅帖',
-  line('travel','leaf','换一家店',shops[city].title+' '+shops[city].time)+
-  line('myPages','book','我的菜单册',album.length+' 杯')+
+  line('travel','leaf','换一站',shops[city].title+' '+shops[city].time)+
+  line('myPages','book','我的菜单册',album.length+' 份')+
   line('guest','letter','窗边的客人',commission&&!home?'制作中':'一封来信')+
-  line('share','share','寄出这杯',home?'分享示范杯':'分享给朋友')+
+  line('share','share','分享作品链接',home?'分享示范':'分享给朋友')+
   line('exchange','letter','和 Dot 一起做','邀请 · 收配方')+
-  line('newOne','jar','从空杯开始','自由制作')+
-  line('trySample','heart','改作示范杯',shops[city].name)+
+  line('newOne','jar','从头开始','自由制作')+
+  line('trySample','heart','改作示范',shops[city].name)+
   line('guide','help','摆盘小窍门','手势说明')+
+  line('storage','book','存档在哪里','本机 · 换设备')+
   line('vibration','tick','轻触震动',navigator.vibrate?(haptic?'已开启':'已关闭'):'当前设备不支持')+
   '<p class="mini">'+(storageOK?'作品和草稿保存在这个浏览器里':'浏览器没有可用储存空间，请导出菜单照留念')+'</p>');
- $('#travel').onclick=visit;$('#share').onclick=()=>shareCup(currentCup());$('#exchange').onclick=()=>exchange();$('#myPages').onclick=pages;$('#guest').onclick=letter;
- $('#newOne').onclick=()=>newCup([],false,'换一只空杯');$('#trySample').onclick=()=>newCup(example,false,'改作示范杯');$('#guide').onclick=help;
+ $('#storage').onclick=storageInfo;$('#travel').onclick=visit;$('#share').onclick=()=>shareCup(currentCup());$('#exchange').onclick=()=>exchange();$('#myPages').onclick=pages;$('#guest').onclick=letter;
+ $('#newOne').onclick=()=>newCup([],false,'重新开始');$('#trySample').onclick=()=>newCup(example,false,'改作示范');$('#guide').onclick=help;
  $('#vibration').disabled=!navigator.vibrate;
  $('#vibration').onclick=()=>{haptic=!haptic;FX.haptic(haptic);FX.buzz(16);persist();book()};
 }
 function help(){
+ if(shops[city].guide){
+  show(shops[city].name,'<p class="left">'+shops[city].guide+'</p><p class="left">从托盘拖入，或先选一种再轻点放下。点选后可以旋转、缩放、前移或后移。双指也能转动和缩放。</p><p class="left">找不到被挡住的那一件？点「层次」选中它，再拖动虚线圈。拖回托盘即可取下。左弯箭头可撤销。</p><div class="row"><button id="gotIt" class="red">知道了</button></div>');
+  $('#gotIt').onclick=closeSheet;return;
+ }
  const special=city==='otaru'?'<p class="left"><b>整莓</b>会逐渐变红。双击整莓可以切开。选「草莓片」，沿杯口划弧排开，往回划可以减少数量。</p>':city==='kyoto'?'<p class="left"><b>茶冻与白玉</b>　把茶冻放进长杯底部。白玉放在抹茶冰旁边，最后再插上一片青枫。</p>':'<p class="left"><b>藏一弯月</b>　把巧克力月牙放在莓果冰旁，点「后移」藏到冰球后面，别忘了点缀堇花。</p>';
  show('摆盘小窍门','<p class="left"><b>从杯底开始</b>　从托盘拖进杯里，食材会落到下层。要精确摆放，先点食材，再点落位。</p>'+special+
  '<p class="left"><b>亲手挤花</b>　点「裱花」，按住画一圈，慢一点奶油会更厚。停在原地挤一朵小花。</p>'+
@@ -1583,33 +2054,33 @@ function newCup(list,order,verb){
  const current=home?draft?.things:things;
  const go=()=>enter(list,order);
  if(current?.length&& !album.some(a=>JSON.stringify(a.things)===JSON.stringify(current))){
-  ask(verb,'这会换掉手上这杯未存的草稿。已经存进菜单册的作品都会保留。','换一杯',go);
+  ask(verb,'这会替换本站未存的草稿。已经存进菜单册的作品都会保留。','换一份',go);
  }else go();
 }
 function letter(){
  const playing=commission&&!home;
  show('窗边的客人','<p>“'+shops[city].wish+'”</p><p>“'+shops[city].ask+'”</p>'+
- '<div class="row"><button class="button" id="noLetter">合上信</button><button class="red" id="take">'+(playing?'继续做':!home&&things.length?'用这杯招待':'为她做一杯')+'</button></div>');
+ '<div class="row"><button class="button" id="noLetter">合上信</button><button class="red" id="take">'+(playing?'继续做':!home&&things.length?'就用这份':'为她做一份')+'</button></div>');
  $('#noLetter').onclick=closeSheet;
  $('#take').onclick=()=>{
-  if(home)newCup([],true,'为客人做一杯');
+  if(home)newCup([],true,'为客人做一份');
   else {commission=true;ui();persist();closeSheet()}
  };
 }
 function clearCup(){
- ask('清空杯子','食材会放回盘中。还可以用撤销找回这一杯。','清空',()=>{
+ ask('清空作品','小物会放回托盘，还可以用撤销找回。','清空',()=>{
   checkpoint();things=[];focus=tool=null;motion.clear();changed();FX.play('page');
  });
 }
 function layers(){
- show('杯中层次','<p class="mini">同一区域从前往后排，选中后可拖动圈内的食材</p><div class="stack"></div>');
+ show('摆放层次','<p class="mini">同一区域从前往后排，选中后可拖动圈内的小物</p><div class="stack"></div>');
  let ordered=['over','bowl'].flatMap(z=>things.filter(a=>a.zone===z).reverse());
  ordered.forEach((p,i)=>{
   let b=document.createElement('button');b.className=p.id===focus?'on':'';
   let img=document.createElement('img');img.alt='';img.src=geometry(p).img.toDataURL();
   b.append(img,document.createTextNode(palette[p.key][0]));
   let small=document.createElement('small');const n=ordered.slice(0,i+1).filter(z=>z.zone===p.zone).length;
-  small.textContent=(p.zone==='over'?'杯外':'杯内')+' · '+(p.x<-20?'左':p.x>20?'右':'中')+(p.y<0?'上':p.y>48?'下':'部')+' · 第 '+n+' 层';
+  small.textContent=zoneName(p.zone==='over')+' · '+(p.x<-20?'左':p.x>20?'右':'中')+(p.y<0?'上':p.y>48?'下':'部')+' · 第 '+n+' 层';
   b.append(small);b.onclick=()=>{focus=p.id;tool=null;closeSheet();ui();redraw();FX.play('tick')};
   $('.stack').append(b);
  });
@@ -1620,6 +2091,7 @@ function getName(list){
  return has('strawberry')||has('whole')?'雪灯草莓圣代':has('blueberry')?'小樽蓝雪':has('cherry')?'最后一颗樱桃':has('jelly')?'玻璃糖的冬天':has('mint')?'薄荷初雪':'运河边的牛乳雪';
 }
 function feedback(list){
+ if(shops[city].reply)return shops[city].reply;
  const has=k=>list.some(a=>a.key===k);
  if(city==='kyoto')return has('mochi')?'“白玉像庭院里的小石头，抹茶就是那片青苔。想在这儿多坐一会儿。”':'“刚好有一点苦。抬头看见青枫，我又想起车窗外的茶园了。”';
  if(city==='tokyo')return has('violet')?'“月亮旁边还开了一朵花。今晚的谢幕，我想把掌声送给你。”':'“这弯月亮我可舍不得吃。等雨停了，再看看天上那一弯。”';
@@ -1646,7 +2118,7 @@ function menuPhoto(list,name,size=1080,town=city){
  g.font='italic 45px "Baskerville",Georgia,serif';g.fillText('Parfait Diary',540,125);
  g.font='bold 25px Georgia,serif';g.fillText(town.toUpperCase().split('').join(' ')+'    ·    '+shops[town].time.split('').join(' '),540,1281);
  g.save();
- let maxX=226,top=-157,low=362;
+ let maxX=226,top=liquid(town)?-59:-157,low=362;
  for(const p of list){
   const {w,h}=geometry(p),cs=Math.abs(Math.cos(p.r*DEG)),sn=Math.abs(Math.sin(p.r*DEG));
   maxX=Math.max(maxX,Math.abs(p.x)+(w*cs+h*sn)*p.s*.5);
@@ -1666,9 +2138,9 @@ function photoArea(){
  return '<img id="photo" alt="芭菲手绘菜单照，可长按保存"><p class="mini" id="status"></p>';
 }
 function putPhoto(entry){
- const pic=$('#photo'),download=$('#download');
+ const pic=$('#photo');
  pic.src=menuPhoto(entry.things,entry.name,1080,entry.city);
- download.href=pic.src;download.download=entry.name.replace(/[^\p{L}\p{N} _-]/gu,'')+' · 芭菲旅帖.png';
+
 }
 function finish(){
  if(!things.length||gesture)return;
@@ -1679,9 +2151,9 @@ function finish(){
  }
  const note=commission?feedback(things):'';
  const entry={city,name:attemptName||getName(things),things:things.slice(),note,when:Date.now()};
- show(note?'她的回信':'给这杯起个名字',photoArea()+
- '<input id="naming" aria-label="芭菲名字" maxlength="16" autocomplete="off" enterkeyhint="done">'+
- '<div class="row"><a id="download" class="button" download>导出菜单照</a><button id="keep" class="red">存进菜单册</button></div><button id="sendCup" class="lnk">寄出这杯</button>');
+ show(note?'她的回信':'给作品起个名字',photoArea()+
+ '<input id="naming" aria-label="作品名字" maxlength="16" autocomplete="off" enterkeyhint="done">'+
+ '<div class="row"><button id="download" class="button">保存图片</button><button id="keep" class="red">存进菜单册</button></div><button id="sendCup" class="lnk">分享作品链接</button>');
  FX.play('finish');FX.buzz([9,36,9]);$('#status').textContent=note||'轻点下方名字可以改名，长按图片也能保存';
  const input=$('#naming');input.value=entry.name;putPhoto(entry);
  let delay;
@@ -1692,7 +2164,7 @@ function finish(){
  input.oninput=()=>{clearTimeout(delay);delay=setTimeout(()=>{if(input.isConnected)update()},240)};
  input.onchange=update;
  input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)input.blur()};
- $('#download').onclick=()=>{if(entry.name!==input.value.trim())update()};
+ $('#download').onclick=()=>{if(entry.name!==input.value.trim())update();savePicture(entry,finish)};
  $('#sendCup').onclick=()=>{update();shareCup(entry)};
  $('#keep').onclick=()=>{
   update();album.unshift(copy(entry));commission=false;ui();persist();
@@ -1703,15 +2175,16 @@ function finish(){
 function showSaved(index,justSaved=false){
  const entry=album[index];
  show(justSaved?'已存进菜单册':'我的菜单册',photoArea()+
- '<div class="row"><a id="download" class="button" download>导出菜单照</a><button id="recreate" class="red">'+(justSaved?'再做一杯':'用这杯改作')+'</button></div>'+
- '<div class="row"><button id="returnPages">菜单册</button><button id="sendSaved">寄出这杯</button><button id="other">'+(justSaved?'继续微调':'删除这页')+'</button></div>');
+ '<div class="row"><button id="download" class="button">保存图片</button><button id="recreate" class="red">'+(justSaved?'再做一份':'用它改作')+'</button></div>'+
+ '<div class="row"><button id="returnPages">菜单册</button><button id="sendSaved">分享作品链接</button><button id="other">'+(justSaved?'继续微调':'删除这页')+'</button></div>');
  $('#status').textContent=entry.note||'照片可长按保存，配方保存在这个浏览器中';putPhoto(entry);
+ $('#download').onclick=()=>savePicture(entry,()=>showSaved(index,justSaved));
  $('#returnPages').onclick=pages;$('#sendSaved').onclick=()=>shareCup(entry);
- $('#recreate').onclick=()=>justSaved?newCup([],false,'再做一杯'):loadGift(entry);
+ $('#recreate').onclick=()=>justSaved?newCup([],false,'再做一份'):loadGift(entry);
  $('#other').onclick=justSaved?closeSheet:()=>ask('删除这页','会从本机的菜单册移除这张作品。','确认删除',()=>{album.splice(index,1);persist();pages()},()=>showSaved(index));
 }
 function pages(){
- show('我的菜单册',album.length?'<div class="album"></div>':'<p>第一张菜单还在等你。<br>做好一杯芭菲，给它起个名字吧。</p>');
+ show('我的菜单册',album.length?'<div class="album"></div>':'<p>第一张菜单还在等你。<br>完成一份作品，给它起个名字吧。</p>');
  for(let [i,a] of album.entries()){
   const button=document.createElement('button'),img=document.createElement('img');
   img.src=menuPhoto(a.things,a.name,290,a.city);img.alt=a.name;button.append(img);button.onclick=()=>showSaved(i);$('.album').append(button);
